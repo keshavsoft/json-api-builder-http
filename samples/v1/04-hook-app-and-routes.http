@@ -1,24 +1,24 @@
-### 1. Hook api/endPoints.js straight into app.js
+### 1. Hook api/endPoints.js into app.js (sendInput)
 POST http://localhost:3002/api/alter/app/hook
 Content-Type: application/json
 
 {
   "folder": "api",
   "file": "endpoints",
-  "flavor": "simple"
+  "flavor": "sendInput"
 }
 
-### 2. Hook api/routes.js into app.js
+### 2. Hook api/routes.js into app.js (sendInput)
 POST http://localhost:3002/api/alter/app/hook
 Content-Type: application/json
 
 {
   "folder": "api",
   "file": "routes",
-  "flavor": "simple"
+  "flavor": "sendInput"
 }
 
-### 3. Hook v1/endPoints.js into api/routes.js
+### 3. Hook v1/endPoints.js into api/routes.js (sendInput)
 POST http://localhost:3002/api/alter/routes/hook
 Content-Type: application/json
 
@@ -26,5 +26,5 @@ Content-Type: application/json
   "target": "api/routes.js",
   "folder": "v1",
   "file": "endpoints",
-  "flavor": "simple"
+  "flavor": "sendInput"
 }

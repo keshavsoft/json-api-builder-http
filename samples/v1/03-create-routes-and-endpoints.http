@@ -6,20 +6,20 @@ Content-Type: application/json
   "folder": "api"
 }
 
-### 2. Create api/endPoints.js (simple)
+### 2. Create api/endPoints.js (sendInput)
 POST http://localhost:3002/api/create/endpoints
 Content-Type: application/json
 
 {
   "folder": "api",
-  "flavor": "simple"
+  "flavor": "sendInput"
 }
 
-### 3. Create api/v1/endPoints.js (simple)
+### 3. Create api/v1/endPoints.js (sendInput)
 POST http://localhost:3002/api/create/endpoints
 Content-Type: application/json
 
 {
   "folder": "api/v1",
-  "flavor": "simple"
+  "flavor": "sendInput"
 }

@@ -1,12 +1,12 @@
 {
   "name": "json-api-builder-http",
-  "version": "2.0.0",
-  "description": "Zero-dependency HTTP server CLI for incrementally building Hono JSON APIs on process.cwd().",
+  "version": "3.0.0",
+  "description": "Pure node:http server CLI for incrementally building Hono JSON APIs on process.cwd() using templates, snippets, and ast-knowledge.",
   "type": "module",
   "bin": {
     "json-api-builder-http": "./bin/cli.js"
   },
-  "main": "./src/v2/server.js",
+  "main": "./src/v3/server.js",
   "files": [
     "bin",
     "src",
@@ -20,5 +20,16 @@
     "node": ">=20"
   },
   "license": "MIT",
-  "author": "KeshavSoft"
+  "author": "KeshavSoft",
+  "dependencies": {
+    "acorn": "^8.14.1",
+    "astring": "^1.9.0",
+    "ast-knowledge": "^1.0.0",
+    "json-api-builder-input-snippets-app-js": "^1.1.1",
+    "json-api-builder-input-snippets-endpoints-js": "^1.2.1",
+    "json-api-builder-input-snippets-routes-js": "^1.1.1",
+    "json-api-builder-input-templates-app-js": "^1.1.1",
+    "json-api-builder-input-templates-endpoints-js": "^1.1.1",
+    "json-api-builder-input-templates-routes-js": "^1.1.1"
+  }
 }

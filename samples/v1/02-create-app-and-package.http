@@ -6,15 +6,7 @@ Content-Type: application/json
   "name": "my-hono-api"
 }
 
-### 2. Create app.js (simple)
-POST http://localhost:3002/api/create/app
-Content-Type: application/json
-
-{
-  "flavor": "simple"
-}
-
-### 2b. Or create app.js (sendInput)
+### 2. Create app.js (sendInput)
 POST http://localhost:3002/api/create/app
 Content-Type: application/json
 
