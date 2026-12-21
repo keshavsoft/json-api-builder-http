@@ -1,0 +1,39 @@
+### 1. Add read (GET /read)
+POST http://localhost:3002/api/alter/endpoints/crud
+Content-Type: application/json
+
+{
+  "target": "api/endPoints.js",
+  "operation": "read",
+  "prefix": ""
+}
+
+### 2. Add create (POST /create)
+POST http://localhost:3002/api/alter/endpoints/crud
+Content-Type: application/json
+
+{
+  "target": "api/endPoints.js",
+  "operation": "create",
+  "prefix": ""
+}
+
+### 3. Add update (PUT /update)
+POST http://localhost:3002/api/alter/endpoints/crud
+Content-Type: application/json
+
+{
+  "target": "api/endPoints.js",
+  "operation": "update",
+  "prefix": ""
+}
+
+### 4. Add delete (DELETE /delete)
+POST http://localhost:3002/api/alter/endpoints/crud
+Content-Type: application/json
+
+{
+  "target": "api/endPoints.js",
+  "operation": "delete",
+  "prefix": ""
+}

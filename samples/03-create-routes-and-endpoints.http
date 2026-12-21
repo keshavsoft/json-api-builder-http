@@ -1,0 +1,25 @@
+### 1. Create api/routes.js
+POST http://localhost:3002/api/create/routes
+Content-Type: application/json
+
+{
+  "folder": "api"
+}
+
+### 2. Create api/endPoints.js (simple)
+POST http://localhost:3002/api/create/endpoints
+Content-Type: application/json
+
+{
+  "folder": "api",
+  "flavor": "simple"
+}
+
+### 3. Create api/v1/endPoints.js (simple)
+POST http://localhost:3002/api/create/endpoints
+Content-Type: application/json
+
+{
+  "folder": "api/v1",
+  "flavor": "simple"
+}

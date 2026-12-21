@@ -1,0 +1,8 @@
+### Server info & available endpoints
+GET http://localhost:3002/api/info
+
+### Scan project tree
+GET http://localhost:3002/api/tree
+
+### Read a file
+GET http://localhost:3002/api/file?path=app.js
