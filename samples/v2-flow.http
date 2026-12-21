@@ -1,0 +1,113 @@
+### 1. Create package.json
+POST http://localhost:3002/api/create/package
+Content-Type: application/json
+
+{
+  "name": "hono-flag-crud"
+}
+
+### 2. Create data/flag.json
+POST http://localhost:3002/api/create/data
+Content-Type: application/json
+
+{
+  "file": "flag.json",
+  "initial": { "enabled": false }
+}
+
+### 3. Create app.js (with built-in dataStore + input)
+POST http://localhost:3002/api/create/app
+Content-Type: application/json
+
+{
+  "dataFile": "flag.json"
+}
+
+### 4. Create api/routes.js
+POST http://localhost:3002/api/create/routes
+Content-Type: application/json
+
+{
+  "folder": "api"
+}
+
+### 5. Hook api/routes.js into app.js
+POST http://localhost:3002/api/alter/app/hook
+Content-Type: application/json
+
+{
+  "folder": "api",
+  "file": "routes"
+}
+
+### 6. Create CRUD endpoint files
+POST http://localhost:3002/api/create/endpoints
+Content-Type: application/json
+
+{ "folder": "api/create" }
+
+###
+POST http://localhost:3002/api/create/endpoints
+Content-Type: application/json
+
+{ "folder": "api/read" }
+
+###
+POST http://localhost:3002/api/create/endpoints
+Content-Type: application/json
+
+{ "folder": "api/update" }
+
+###
+POST http://localhost:3002/api/create/endpoints
+Content-Type: application/json
+
+{ "folder": "api/delete" }
+
+### 7. Hook CRUD endpoints into api/routes.js
+POST http://localhost:3002/api/alter/routes/hook
+Content-Type: application/json
+
+{ "target": "api/routes.js", "folder": "create", "file": "endpoints" }
+
+###
+POST http://localhost:3002/api/alter/routes/hook
+Content-Type: application/json
+
+{ "target": "api/routes.js", "folder": "read", "file": "endpoints" }
+
+###
+POST http://localhost:3002/api/alter/routes/hook
+Content-Type: application/json
+
+{ "target": "api/routes.js", "folder": "update", "file": "endpoints" }
+
+###
+POST http://localhost:3002/api/alter/routes/hook
+Content-Type: application/json
+
+{ "target": "api/routes.js", "folder": "delete", "file": "endpoints" }
+
+### 8. Wire CRUD handlers into each endPoints.js
+POST http://localhost:3002/api/alter/endpoints/crud
+Content-Type: application/json
+
+{ "target": "api/create/endPoints.js", "operation": "create" }
+
+###
+POST http://localhost:3002/api/alter/endpoints/crud
+Content-Type: application/json
+
+{ "target": "api/read/endPoints.js", "operation": "read" }
+
+###
+POST http://localhost:3002/api/alter/endpoints/crud
+Content-Type: application/json
+
+{ "target": "api/update/endPoints.js", "operation": "update" }
+
+###
+POST http://localhost:3002/api/alter/endpoints/crud
+Content-Type: application/json
+
+{ "target": "api/delete/endPoints.js", "operation": "delete" }

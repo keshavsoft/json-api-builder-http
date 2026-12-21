@@ -1,12 +1,12 @@
 {
   "name": "json-api-builder-http",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Zero-dependency HTTP server CLI for incrementally building Hono JSON APIs on process.cwd().",
   "type": "module",
   "bin": {
     "json-api-builder-http": "./bin/cli.js"
   },
-  "main": "./src/server.js",
+  "main": "./src/v2/server.js",
   "files": [
     "bin",
     "src",
