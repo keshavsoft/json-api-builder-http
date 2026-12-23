@@ -6,10 +6,11 @@
   "bin": {
     "json-api-builder-http": "./bin/cli.js"
   },
-  "main": "./src/v4/server.js",
+  "main": "./src/v5/server.js",
   "files": [
     "bin",
     "src",
+    "public",
     "samples",
     "README.md"
   ],
