@@ -9,7 +9,8 @@
     color: #566276;
 }
 
-#selectedFolderId {
+#selectedFolderId,
+#apiBaseId {
     background: #edf2f7;
     padding: 1px 6px;
     border-radius: 4px;

@@ -17,7 +17,7 @@
     <header id="topbarId">
         <div id="brandWrapId">
             <span id="brandId">json-api-builder-http</span>
-            <span id="versionBadgeId">v2 UI</span>
+            <span id="versionBadgeId">v3 UI</span>
             <span id="rootDirId" title="Target directory (config.rootDir)">Loading...</span>
         </div>
 
@@ -42,6 +42,10 @@
                 <button id="refreshTreeBtnId" type="button" title="Refresh tree from disk">↻</button>
             </div>
             <div id="treeContainerId"></div>
+            <footer id="treeFooterId">
+                <span>Target: <code id="targetPathId">/</code></span>
+                <span id="treeStatsId">0 items</span>
+            </footer>
         </aside>
 
         <div id="splitterId" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
@@ -52,11 +56,15 @@
                 <button id="saveFileBtnId" type="button" disabled>Save</button>
             </div>
             <div id="editorHostId"></div>
+            <footer id="editorFooterId">
+                <span id="editorMetaFileId">No file open</span>
+                <span id="editorMetaLinesId">0 lines</span>
+            </footer>
         </section>
     </main>
 
     <footer id="statusbarId">
-        <span>Selected folder: <code id="selectedFolderId">/</code></span>
+        <span>Target folder: <code id="selectedFolderId">/</code> · API: <code id="apiBaseId">/api/v1</code></span>
         <span id="statusId">Ready</span>
     </footer>
 

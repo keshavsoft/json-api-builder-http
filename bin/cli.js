@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-import { createServer } from "../src/v6/server.js";
-import { getRootDir, setRootDir } from "../src/v6/config.js";
+import { createServer, getRootDir, setRootDir } from "../src/index.js";
 
 const args = process.argv.slice(2);
 const dirFlagIdx = args.indexOf("--dir");
@@ -12,6 +11,6 @@ setRootDir(cliDir || process.env.TARGET_DIR || process.cwd());
 
 const server = createServer();
 server.listen(port, () => {
-    console.log(`json-api-builder-http (v6) running on http://localhost:${port}`);
+    console.log(`json-api-builder-http running on http://localhost:${port}`);
     console.log(`Target directory (config.rootDir): ${getRootDir()}`);
 });

@@ -9,6 +9,11 @@ const els = {
     treeContainerEl: document.getElementById("treeContainerId"),
     activeFilePathEl: document.getElementById("activeFilePathId"),
     selectedFolderEl: document.getElementById("selectedFolderId"),
+    targetPathEl: document.getElementById("targetPathId"),
+    treeStatsEl: document.getElementById("treeStatsId"),
+    editorMetaFileEl: document.getElementById("editorMetaFileId"),
+    editorMetaLinesEl: document.getElementById("editorMetaLinesId"),
+    apiBaseEl: document.getElementById("apiBaseId"),
     saveFileBtnEl: document.getElementById("saveFileBtnId"),
     statusEl: document.getElementById("statusId")
 };

@@ -1,7 +1,46 @@
 export function createRenderTree(ctx, openFile) {
+    const countTree = (obj) => {
+        let folders = 0;
+        let files = 0;
+        for (const value of Object.values(obj || {})) {
+            if (value && typeof value === "object") {
+                folders++;
+                const sub = countTree(value);
+                folders += sub.folders;
+                files += sub.files;
+            } else {
+                files++;
+            }
+        }
+        return { folders, files };
+    };
+
     const renderTree = (treeObj) => {
-        const { els, uiState, isExpanded, toggleExpanded, updateSelectedFolderLabel, getLastTree } = ctx;
+        const { els, uiState, saveUiState, isExpanded, toggleExpanded, updateSelectedFolderLabel, getLastTree } = ctx;
         els.treeContainerEl.replaceChildren();
+
+        // Explicit clickable Root row so users can always target "/" confidently.
+        const rootRow = document.createElement("div");
+        rootRow.className = "tree-row";
+        if (!uiState.selectedFolder) rootRow.classList.add("is-selected");
+        const rootIcon = document.createElement("span");
+        rootIcon.className = "icon";
+        rootIcon.textContent = "🏠";
+        const rootLabel = document.createElement("span");
+        rootLabel.textContent = "/ (root)";
+        rootRow.append(rootIcon, rootLabel);
+        rootRow.addEventListener("click", () => {
+            uiState.selectedFolder = "";
+            saveUiState();
+            updateSelectedFolderLabel();
+            renderTree(getLastTree());
+        });
+        els.treeContainerEl.append(rootRow);
+
+        const stats = countTree(treeObj);
+        if (els.treeStatsEl) {
+            els.treeStatsEl.textContent = `${stats.folders} folders · ${stats.files} files`;
+        }
 
         const keys = Object.keys(treeObj || {});
         if (keys.length === 0) {

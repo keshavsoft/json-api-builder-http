@@ -83,3 +83,23 @@
 #treeContainerId .tree-children {
     padding-left: 16px;
 }
+
+#treeFooterId {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 12px;
+    border-top: 1px solid #edf0f4;
+    background: #fbfcfe;
+    font-size: 11px;
+    color: #566276;
+}
+
+#targetPathId {
+    background: #edf2f7;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #0f172a;
+}

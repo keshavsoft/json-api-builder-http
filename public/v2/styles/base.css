@@ -1,0 +1,32 @@
+:root {
+    color-scheme: light;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+    background: #f5f7fb;
+    color: #182230;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#workspaceId {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 280px 8px minmax(0, 1fr);
+    padding: 12px;
+    gap: 0;
+}

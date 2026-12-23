@@ -69,3 +69,16 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     line-height: 1.5;
 }
+
+#editorFooterId {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 12px;
+    border-top: 1px solid #edf0f4;
+    background: #fbfcfe;
+    font-size: 11px;
+    color: #566276;
+}

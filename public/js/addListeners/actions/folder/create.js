@@ -1,3 +1,5 @@
+import { API_BASE } from "../../../config.js";
+
 export function createFolderCreateAction(ctx, applyTree) {
     return async () => {
         const raw = ctx.els.folderPathInputEl.value.trim();
@@ -8,7 +10,7 @@ export function createFolderCreateAction(ctx, applyTree) {
         }
 
         try {
-            const res = await fetch("/api/folder", {
+            const res = await fetch(`${API_BASE}/folderCreate`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ path: targetPath })
@@ -22,7 +24,7 @@ export function createFolderCreateAction(ctx, applyTree) {
             ctx.updateSelectedFolderLabel();
             ctx.els.folderPathInputEl.value = "";
             applyTree(data.tree);
-            ctx.setStatus(`Created folder ${data.path}`);
+            ctx.setStatus(`Created folder /${data.path}`);
         } catch (err) {
             ctx.setStatus(`Folder failed: ${err.message}`);
         }

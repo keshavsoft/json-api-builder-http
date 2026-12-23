@@ -35,7 +35,17 @@ export function createUiContext({ editor, els }) {
     };
 
     const updateSelectedFolderLabel = () => {
-        els.selectedFolderEl.textContent = uiState.selectedFolder ? `/${uiState.selectedFolder}` : "/";
+        const label = uiState.selectedFolder ? `/${uiState.selectedFolder}` : "/";
+        els.selectedFolderEl.textContent = label;
+        if (els.targetPathEl) els.targetPathEl.textContent = label;
+    };
+
+    const updateEditorFooter = (filePath, content = "") => {
+        if (els.editorMetaFileEl) els.editorMetaFileEl.textContent = filePath ? `/${filePath}` : "No file open";
+        if (els.editorMetaLinesEl) {
+            const lines = content ? content.split(/\r?\n/).length : 0;
+            els.editorMetaLinesEl.textContent = `${lines} ${lines === 1 ? "line" : "lines"}`;
+        }
     };
 
     const joinPath = (folder, name) => {
@@ -72,6 +82,7 @@ export function createUiContext({ editor, els }) {
         saveUiState,
         setStatus,
         updateSelectedFolderLabel,
+        updateEditorFooter,
         joinPath,
         isExpanded,
         expandParents,

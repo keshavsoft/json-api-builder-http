@@ -1,7 +1,9 @@
+import { API_BASE } from "../../../config.js";
+
 export function createOpenFileAction(ctx, getRenderTree) {
     return async (relPath) => {
         try {
-            const res = await fetch(`/api/file?path=${encodeURIComponent(relPath)}`);
+            const res = await fetch(`${API_BASE}/fileRead?path=${encodeURIComponent(relPath)}`);
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
@@ -10,8 +12,9 @@ export function createOpenFileAction(ctx, getRenderTree) {
             ctx.els.activeFilePathEl.textContent = data.path;
             ctx.els.saveFileBtnEl.disabled = false;
             ctx.editor.setValue(data.content);
+            ctx.updateEditorFooter(data.path, data.content);
             getRenderTree()(ctx.getLastTree());
-            ctx.setStatus(`Opened ${data.path}`);
+            ctx.setStatus(`Opened /${data.path}`);
         } catch (err) {
             ctx.setStatus(`Open failed: ${err.message}`);
         }
