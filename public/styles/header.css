@@ -101,3 +101,18 @@
 }
 
 #createFileBtnId:hover { background: #1d4ed8; }
+
+#createDataStoreBtnId {
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid #0f766e;
+    border-radius: 7px;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#createDataStoreBtnId:hover { background: #115e59; }

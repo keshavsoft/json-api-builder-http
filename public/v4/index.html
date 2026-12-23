@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JSON API Builder Studio</title>
+    <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/header.css">
+    <link rel="stylesheet" href="./styles/tree.css">
+    <link rel="stylesheet" href="./styles/splitter.css">
+    <link rel="stylesheet" href="./styles/editor.css">
+    <link rel="stylesheet" href="./styles/footer.css">
+</head>
+
+<body>
+    <header id="topbarId">
+        <div id="brandWrapId">
+            <span id="brandId">json-api-builder-http</span>
+            <span id="versionBadgeId">v4 UI</span>
+            <span id="rootDirId" title="Target directory (config.rootDir)">Loading...</span>
+        </div>
+
+        <div id="actionsBarId">
+            <div id="folderGroupId">
+                <input id="folderPathInputId" type="text" placeholder="api/clinics" aria-label="Folder path">
+                <button id="createFolderBtnId" type="button">+ Folder</button>
+            </div>
+
+            <div id="fileGroupId">
+                <input id="filePathInputId" type="text" placeholder="api/clinics/readAll.js" aria-label="File path">
+                <select id="templateSelectId" aria-label="Template"></select>
+                <button id="createFileBtnId" type="button">+ File</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="workspaceId">
+        <aside id="treePaneId" aria-label="Project Tree">
+            <div id="treeHeaderId">
+                <span>Project Tree</span>
+                <button id="refreshTreeBtnId" type="button" title="Refresh tree from disk">↻</button>
+            </div>
+            <div id="treeContainerId"></div>
+            <footer id="treeFooterId">
+                <span>Target: <code id="targetPathId">/</code></span>
+                <button id="deleteFolderBtnId" type="button" hidden>Delete Folder</button>
+                <span id="treeStatsId">0 items</span>
+            </footer>
+        </aside>
+
+        <div id="splitterId" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
+
+        <section id="editorPaneId" aria-label="CodeMirror Editor">
+            <div id="editorHeaderId">
+                <span id="activeFilePathId">No file selected</span>
+                <div id="editorActionsId">
+                    <button id="deleteFileBtnId" type="button" disabled>Delete</button>
+                    <button id="saveFileBtnId" type="button" disabled>Save</button>
+                </div>
+            </div>
+            <div id="editorHostId"></div>
+            <footer id="editorFooterId">
+                <span id="editorMetaFileId">No file open</span>
+                <span id="editorMetaLinesId">0 lines</span>
+            </footer>
+        </section>
+    </main>
+
+    <footer id="statusbarId">
+        <span>Target folder: <code id="selectedFolderId">/</code> · API: <code id="apiBaseId">/api/v1</code></span>
+        <span id="statusId">Ready</span>
+    </footer>
+
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

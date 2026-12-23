@@ -1,0 +1,9 @@
+[
+    { "id": "createFolderBtnId", "event": "click", "action": "createFolderAction" },
+    { "id": "deleteFolderBtnId", "event": "click", "action": "deleteFolderAction" },
+    { "id": "createFileBtnId", "event": "click", "action": "createFileAction" },
+    { "id": "refreshTreeBtnId", "event": "click", "action": "refreshTreeAction" },
+    { "id": "deleteFileBtnId", "event": "click", "action": "deleteFileAction" },
+    { "id": "saveFileBtnId", "event": "click", "action": "saveFileAction" },
+    { "id": "templateSelectId", "event": "change", "action": "templateChangeAction" }
+]

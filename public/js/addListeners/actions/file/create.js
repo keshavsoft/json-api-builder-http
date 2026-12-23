@@ -10,13 +10,20 @@ export function createFileCreateAction(ctx, applyTree) {
             return;
         }
 
-        const targetPath = ctx.joinPath(ctx.uiState.selectedFolder, rawName);
+        const folder = ctx.uiState.selectedFolder;
+        const isDataFolder = folder === "data" || folder.startsWith("data/");
+        const targetPath = ctx.joinPath(folder, rawName);
+
+        const endpoint = isDataFolder ? `${API_BASE}/dataCreate` : `${API_BASE}/fileCreate`;
+        const payload = isDataFolder
+            ? { path: targetPath }
+            : { path: targetPath, template: selectedKey };
 
         try {
-            const res = await fetch(`${API_BASE}/fileCreate`, {
+            const res = await fetch(endpoint, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ path: targetPath, template: selectedKey })
+                body: JSON.stringify(payload)
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
@@ -33,7 +40,7 @@ export function createFileCreateAction(ctx, applyTree) {
             ctx.editor.setValue(data.content);
             ctx.updateEditorFooter(data.path, data.content);
             applyTree(data.tree);
-            ctx.setStatus(`Created /${data.path} (${selectedKey})`);
+            ctx.setStatus(isDataFolder ? `Created JSON /${data.path}` : `Created /${data.path} (${selectedKey})`);
         } catch (err) {
             ctx.setStatus(`File failed: ${err.message}`);
         }

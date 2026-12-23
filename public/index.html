@@ -17,7 +17,7 @@
     <header id="topbarId">
         <div id="brandWrapId">
             <span id="brandId">json-api-builder-http</span>
-            <span id="versionBadgeId">v4 UI</span>
+            <span id="versionBadgeId">v5 UI</span>
             <span id="rootDirId" title="Target directory (config.rootDir)">Loading...</span>
         </div>
 
@@ -28,9 +28,15 @@
             </div>
 
             <div id="fileGroupId">
-                <input id="filePathInputId" type="text" placeholder="api/clinics/readAll.js" aria-label="File path">
+                <input id="filePathInputId" type="text" list="fileNameSuggestionsId" placeholder="app.js" aria-label="File path">
+                <datalist id="fileNameSuggestionsId">
+                    <option value="app.js"></option>
+                    <option value="routes.js"></option>
+                    <option value="end-points.js"></option>
+                </datalist>
                 <select id="templateSelectId" aria-label="Template"></select>
                 <button id="createFileBtnId" type="button">+ File</button>
+                <button id="createDataStoreBtnId" type="button">+ DataStore</button>
             </div>
         </div>
     </header>

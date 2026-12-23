@@ -9,6 +9,7 @@ import { createFileSaveAction } from "./file/save.js";
 import { createFileDeleteAction } from "./file/delete.js";
 import { createFolderCreateAction } from "./folder/create.js";
 import { createFolderDeleteAction } from "./folder/delete.js";
+import { createDataStoreCreateAction } from "./dataStore/create.js";
 import { createInitAction } from "./init.js";
 
 /**
@@ -30,6 +31,7 @@ export function createActions({ editor, els }) {
         createFolderAction: createFolderCreateAction(ctx, applyTree),
         deleteFolderAction: createFolderDeleteAction(ctx, applyTree),
         createFileAction: createFileCreateAction(ctx, applyTree),
+        createDataStoreAction: createDataStoreCreateAction(ctx, applyTree),
         deleteFileAction: createFileDeleteAction(ctx, applyTree),
         refreshTreeAction: createRefreshTreeAction(ctx, applyTree),
         saveFileAction: createFileSaveAction(ctx, applyTree),
