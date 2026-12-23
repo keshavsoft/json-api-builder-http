@@ -1,0 +1,7 @@
+[
+    { "id": "createFolderBtnId", "event": "click", "action": "createFolderAction" },
+    { "id": "createFileBtnId", "event": "click", "action": "createFileAction" },
+    { "id": "refreshTreeBtnId", "event": "click", "action": "refreshTreeAction" },
+    { "id": "saveFileBtnId", "event": "click", "action": "saveFileAction" },
+    { "id": "templateSelectId", "event": "change", "action": "templateChangeAction" }
+]

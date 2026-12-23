@@ -1,5 +1,5 @@
 import bindings from "./bindings.json" with { type: "json" };
-import { createActions } from "./actions.js";
+import { createActions } from "./actions/index.js";
 
 export function addStudioListeners({ editor, els }) {
     const actions = createActions({ editor, els });

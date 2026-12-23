@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JSON API Builder Studio (v5)</title>
+    <link rel="stylesheet" href="./styles/index.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand-wrap">
+            <span class="brand">json-api-builder-http</span>
+            <span class="version-badge">v5</span>
+            <span id="rootDirId" class="root-dir" title="Target directory (config.rootDir)">Loading...</span>
+        </div>
+
+        <div class="actions-bar">
+            <div class="control-group">
+                <input id="folderPathInputId" type="text" placeholder="api/clinics" aria-label="Folder path">
+                <button id="createFolderBtnId" class="btn" type="button">+ Folder</button>
+            </div>
+
+            <div class="control-group">
+                <input id="filePathInputId" type="text" placeholder="api/clinics/readAll.js" aria-label="File path">
+                <select id="templateSelectId" aria-label="Template"></select>
+                <button id="createFileBtnId" class="btn primary" type="button">+ File</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="workspaceId" class="workspace">
+        <aside class="pane tree-pane" aria-label="Project Tree">
+            <div class="pane-header">
+                <span>Project Tree</span>
+                <button id="refreshTreeBtnId" class="btn-icon" type="button" title="Refresh tree from disk">↻</button>
+            </div>
+            <div id="treeContainerId" class="tree-body"></div>
+        </aside>
+
+        <div id="splitterId" class="splitter" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
+
+        <section class="pane editor-pane" aria-label="CodeMirror Editor">
+            <div class="pane-header">
+                <span id="activeFilePathId" class="active-file">No file selected</span>
+                <button id="saveFileBtnId" class="btn success" type="button" disabled>Save</button>
+            </div>
+            <div id="editorHostId" class="editor-host"></div>
+        </section>
+    </main>
+
+    <footer class="statusbar">
+        <span>Selected folder: <code id="selectedFolderId">/</code></span>
+        <span id="statusId" class="status-badge">Ready</span>
+    </footer>
+
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>
