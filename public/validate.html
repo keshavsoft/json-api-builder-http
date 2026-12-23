@@ -48,6 +48,15 @@
         import { API_BASE } from "./js/config.js";
         document.getElementById("apiLabelId").textContent = `API: ${API_BASE}`;
 
+        const slugMap = {
+            "package.json": "packageJson",
+            "package.json type": "moduleType",
+            "package.json main": "mainEntry",
+            ".env": "envFile",
+            "data/": "dataFolder",
+            "app.js": "appFile"
+        };
+
         const run = async () => {
             const res = await fetch(`${API_BASE}/validate`);
             const data = await res.json();
@@ -55,8 +64,12 @@
             const host = document.getElementById("checksId");
             host.replaceChildren();
             for (const c of data.checks) {
-                const card = document.createElement("div");
+                const slug = slugMap[c.name];
+                const card = document.createElement(slug ? "a" : "div");
+                if (slug) card.href = `${API_BASE}/validate/${slug}.html`;
                 card.className = `card ${c.ok ? "ok" : "bad"}`;
+                card.style.color = "inherit";
+                card.style.textDecoration = "none";
                 card.innerHTML = `<div><div class="name"></div><div class="detail"></div></div><span class="badge"></span>`;
                 card.querySelector(".name").textContent = c.name;
                 card.querySelector(".detail").textContent = c.detail;

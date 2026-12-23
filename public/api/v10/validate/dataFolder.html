@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>data/ | Repo Validation</title>
+  <style>
+    body{font:15px/1.6 system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;background:#f5f7fb;color:#182230}
+    a{color:#1d4ed8;text-decoration:none;font-weight:600}
+    .card{background:#fff;border:1px solid #dce2ea;border-radius:10px;padding:18px;margin-top:16px}
+    .ok{border-left:4px solid #15803d}
+    .bad{border-left:4px solid #dc2626}
+    p{color:#617083}
+  </style>
+</head>
+<body>
+  <a href="../../../validate.html">← All Repo Checks</a>
+  <h1>data/</h1>
+  <p>Checks that the data/ folder exists in the project root.</p>
+  <div id="out" class="card">Loading...</div>
+  <script type="module">
+    import { API_BASE } from "../../../js/config.js";
+    const r = await (await fetch(`${API_BASE}/validate`)).json();
+    const c = r.checks.find((x) => x.name === "data/");
+    const el = document.getElementById("out");
+    el.className = "card " + (c?.ok ? "ok" : "bad");
+    el.textContent = (c?.ok ? "PASS: " : "MISSING: ") + (c?.detail || "not found");
+  </script>
+</body>
+</html>

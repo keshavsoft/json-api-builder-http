@@ -58,7 +58,7 @@ export function createServer(rootDirOrOptions) {
         }
 
         const url = new URL(req.url, "http://localhost");
-        if (url.pathname.startsWith("/api/")) {
+        if (url.pathname.startsWith("/api/") && !url.pathname.endsWith(".html")) {
             handleApi(req, res, url)
                 .then((handled) => {
                     if (!handled) {
