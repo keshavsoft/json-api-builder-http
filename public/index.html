@@ -17,7 +17,7 @@
     <header id="topbarId">
         <div id="brandWrapId">
             <span id="brandId">json-api-builder-http</span>
-            <span id="versionBadgeId">v3 UI</span>
+            <span id="versionBadgeId">v4 UI</span>
             <span id="rootDirId" title="Target directory (config.rootDir)">Loading...</span>
         </div>
 
@@ -44,6 +44,7 @@
             <div id="treeContainerId"></div>
             <footer id="treeFooterId">
                 <span>Target: <code id="targetPathId">/</code></span>
+                <button id="deleteFolderBtnId" type="button" hidden>Delete Folder</button>
                 <span id="treeStatsId">0 items</span>
             </footer>
         </aside>
@@ -53,7 +54,10 @@
         <section id="editorPaneId" aria-label="CodeMirror Editor">
             <div id="editorHeaderId">
                 <span id="activeFilePathId">No file selected</span>
-                <button id="saveFileBtnId" type="button" disabled>Save</button>
+                <div id="editorActionsId">
+                    <button id="deleteFileBtnId" type="button" disabled>Delete</button>
+                    <button id="saveFileBtnId" type="button" disabled>Save</button>
+                </div>
             </div>
             <div id="editorHostId"></div>
             <footer id="editorFooterId">

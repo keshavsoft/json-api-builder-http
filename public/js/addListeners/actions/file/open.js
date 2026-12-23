@@ -11,6 +11,7 @@ export function createOpenFileAction(ctx, getRenderTree) {
             ctx.saveUiState();
             ctx.els.activeFilePathEl.textContent = data.path;
             ctx.els.saveFileBtnEl.disabled = false;
+            if (ctx.els.deleteFileBtnEl) ctx.els.deleteFileBtnEl.disabled = false;
             ctx.editor.setValue(data.content);
             ctx.updateEditorFooter(data.path, data.content);
             getRenderTree()(ctx.getLastTree());

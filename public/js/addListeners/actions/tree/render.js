@@ -41,6 +41,7 @@ export function createRenderTree(ctx, openFile) {
         if (els.treeStatsEl) {
             els.treeStatsEl.textContent = `${stats.folders} folders · ${stats.files} files`;
         }
+        updateDeleteFolderVisibility(treeObj);
 
         const keys = Object.keys(treeObj || {});
         if (keys.length === 0) {
@@ -98,9 +99,23 @@ export function createRenderTree(ctx, openFile) {
         els.treeContainerEl.append(buildNodes(treeObj, ""));
     };
 
+    const getFolderNode = (obj, folderPath) => {
+        if (!folderPath) return null;
+        return folderPath.split("/").reduce((acc, part) => (acc && typeof acc === "object" ? acc[part] : undefined), obj);
+    };
+
+    const updateDeleteFolderVisibility = (treeObj) => {
+        const btn = ctx.els.deleteFolderBtnEl;
+        if (!btn) return;
+        const node = getFolderNode(treeObj, ctx.uiState.selectedFolder);
+        const isEmptyFolder = Boolean(node && typeof node === "object" && Object.keys(node).length === 0);
+        btn.hidden = !isEmptyFolder;
+    };
+
     const applyTree = (treeObj) => {
         ctx.setLastTree(treeObj);
         renderTree(ctx.getLastTree());
+        updateDeleteFolderVisibility(ctx.getLastTree());
     };
 
     return { renderTree, applyTree };

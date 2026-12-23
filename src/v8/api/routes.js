@@ -1,0 +1,23 @@
+import { handleInfo } from "./info/index.js";
+import { handleTree } from "./tree/index.js";
+import { handleTemplates } from "./templates/index.js";
+import { handleFolderCreate } from "./folder/create/index.js";
+import { handleFolderDelete } from "./folder/delete/index.js";
+import { handleFileRead } from "./file/read/index.js";
+import { handleFileCreate } from "./file/create/index.js";
+import { handleFileDelete } from "./file/delete/index.js";
+
+/**
+ * Thin API orchestrator — each route lives in its own folder.
+ */
+export async function handleApi(req, res, url) {
+    if (await handleInfo(req, res, url)) return true;
+    if (await handleTree(req, res, url)) return true;
+    if (await handleTemplates(req, res, url)) return true;
+    if (await handleFolderCreate(req, res, url)) return true;
+    if (await handleFolderDelete(req, res, url)) return true;
+    if (await handleFileRead(req, res, url)) return true;
+    if (await handleFileCreate(req, res, url)) return true;
+    if (await handleFileDelete(req, res, url)) return true;
+    return false;
+}

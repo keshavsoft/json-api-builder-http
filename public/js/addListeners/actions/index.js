@@ -6,7 +6,9 @@ import { createPopulateTemplates } from "./templates/populate.js";
 import { createOpenFileAction } from "./file/open.js";
 import { createFileCreateAction } from "./file/create.js";
 import { createFileSaveAction } from "./file/save.js";
+import { createFileDeleteAction } from "./file/delete.js";
 import { createFolderCreateAction } from "./folder/create.js";
+import { createFolderDeleteAction } from "./folder/delete.js";
 import { createInitAction } from "./init.js";
 
 /**
@@ -26,7 +28,9 @@ export function createActions({ editor, els }) {
     return {
         init: createInitAction(ctx, { populateTemplates, applyTree, openFile }),
         createFolderAction: createFolderCreateAction(ctx, applyTree),
+        deleteFolderAction: createFolderDeleteAction(ctx, applyTree),
         createFileAction: createFileCreateAction(ctx, applyTree),
+        deleteFileAction: createFileDeleteAction(ctx, applyTree),
         refreshTreeAction: createRefreshTreeAction(ctx, applyTree),
         saveFileAction: createFileSaveAction(ctx, applyTree),
         templateChangeAction

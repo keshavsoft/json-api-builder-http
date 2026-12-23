@@ -15,6 +15,8 @@ const els = {
     editorMetaLinesEl: document.getElementById("editorMetaLinesId"),
     apiBaseEl: document.getElementById("apiBaseId"),
     saveFileBtnEl: document.getElementById("saveFileBtnId"),
+    deleteFileBtnEl: document.getElementById("deleteFileBtnId"),
+    deleteFolderBtnEl: document.getElementById("deleteFolderBtnId"),
     statusEl: document.getElementById("statusId")
 };
 

@@ -29,6 +29,7 @@ export function createFileCreateAction(ctx, applyTree) {
             ctx.els.filePathInputEl.value = "";
             ctx.els.activeFilePathEl.textContent = data.path;
             ctx.els.saveFileBtnEl.disabled = false;
+            if (ctx.els.deleteFileBtnEl) ctx.els.deleteFileBtnEl.disabled = false;
             ctx.editor.setValue(data.content);
             ctx.updateEditorFooter(data.path, data.content);
             applyTree(data.tree);
