@@ -1,0 +1,16 @@
+### Create full clinics dataStore folder (6 files in one call)
+POST http://localhost:3002/api/create/dataStore
+Content-Type: application/json
+
+{
+  "folder": "api/clinics",
+  "tableName": "clinics.json"
+}
+
+### Create another dataStore using default tableName (patients.json)
+POST http://localhost:3002/api/create/dataStore
+Content-Type: application/json
+
+{
+  "folder": "api/patients"
+}

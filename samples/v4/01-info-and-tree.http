@@ -1,0 +1,5 @@
+### Check v4 server info & centralized config.rootDir
+GET http://localhost:3002/api/info
+
+### Inspect target folder tree
+GET http://localhost:3002/api/tree

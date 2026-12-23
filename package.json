@@ -1,12 +1,12 @@
 {
   "name": "json-api-builder-http",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Pure node:http server CLI for incrementally building Hono JSON APIs on process.cwd() using templates, snippets, and ast-knowledge.",
   "type": "module",
   "bin": {
     "json-api-builder-http": "./bin/cli.js"
   },
-  "main": "./src/v3/server.js",
+  "main": "./src/v4/server.js",
   "files": [
     "bin",
     "src",

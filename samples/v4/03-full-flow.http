@@ -1,0 +1,65 @@
+### 1. Create package.json
+POST http://localhost:3002/api/create/package
+Content-Type: application/json
+
+{
+  "name": "sandbox-api"
+}
+
+### 2. Create app.js
+POST http://localhost:3002/api/create/app
+Content-Type: application/json
+
+{
+  "flavor": "simple"
+}
+
+### 3. Create api/routes.js
+POST http://localhost:3002/api/create/routes
+Content-Type: application/json
+
+{
+  "folder": "api"
+}
+
+### 4. Create api/clinics/endPoints.js
+POST http://localhost:3002/api/create/endpoints
+Content-Type: application/json
+
+{
+  "folder": "api/clinics",
+  "flavor": "simple"
+}
+
+### 5. Create api/clinics/dataStore (resolveFile, readAll, writeAll, append, appendWithTimeStamp, appendWithTSToken)
+POST http://localhost:3002/api/create/dataStore
+Content-Type: application/json
+
+{
+  "folder": "api/clinics",
+  "tableName": "clinics.json"
+}
+
+### 6. Hook api/routes.js into app.js
+POST http://localhost:3002/api/alter/app/hook
+Content-Type: application/json
+
+{
+  "folder": "api",
+  "file": "routes",
+  "flavor": "simple"
+}
+
+### 7. Hook clinics/endPoints.js into api/routes.js
+POST http://localhost:3002/api/alter/routes/hook
+Content-Type: application/json
+
+{
+  "target": "api/routes.js",
+  "folder": "clinics",
+  "file": "endpoints",
+  "flavor": "simple"
+}
+
+### 8. Inspect final folder tree
+GET http://localhost:3002/api/tree
