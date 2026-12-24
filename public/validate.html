@@ -31,7 +31,7 @@
 
 <body>
     <header>
-        <a href="./index.html">← Back to Studio</a>
+        <a href="./checks/index.html">← Data &amp; Checks</a>
         <span id="apiLabelId" style="font-size:12px;color:#64748b;">API: /api/v10</span>
     </header>
     <main>
@@ -45,7 +45,7 @@
     </main>
 
     <script type="module">
-        import { API_BASE } from "./js/config.js";
+        import { API_BASE } from "./studio/js/config.js";
         document.getElementById("apiLabelId").textContent = `API: ${API_BASE}`;
 
         const slugMap = {

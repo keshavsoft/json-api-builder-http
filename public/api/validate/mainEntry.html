@@ -14,12 +14,12 @@
   </style>
 </head>
 <body>
-  <a href="../../../validate.html">← All Repo Checks</a>
+  <a href="../../validate.html">← All Repo Checks</a>
   <h1>package.json main</h1>
   <p>Checks that package.json sets "main": "app.js" when app.js exists.</p>
   <div id="out" class="card">Loading...</div>
   <script type="module">
-    import { API_BASE } from "../../../js/config.js";
+    import { API_BASE } from "../../studio/js/config.js";
     const r = await (await fetch(`${API_BASE}/validate`)).json();
     const c = r.checks.find((x) => x.name === "package.json main");
     const el = document.getElementById("out");
