@@ -43,15 +43,12 @@ async function createSelectedItem() {
     createBtnEl.textContent = `Creating ${key}...`;
 
     try {
+        const item = (latestData?.items || []).find((entry) => entry.key === key);
         const endpoint = key === "dataStore"
             ? `${API_BASE}/dataStoreCreate`
-            : `${STARTER_API}/create`;
+            : item?.endpoint || `${STARTER_API}/${key}`;
 
-        const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(key === "dataStore" ? {} : { key })
-        });
+        const res = await fetch(endpoint, { method: "POST" });
         const data = await res.json();
         if (!res.ok || !data.ok) {
             throw new Error(data.error || `HTTP ${res.status}`);
@@ -59,6 +56,19 @@ async function createSelectedItem() {
 
         document.getElementById("refreshTreeBtnId")?.click();
         await loadStarterStatus();
+
+        if (data.path) {
+            setTimeout(() => {
+                const targetName = data.path.split("/").pop();
+                const nodes = document.querySelectorAll("#treeContainerId [data-path], #treeContainerId .tree-item, #treeContainerId button, #treeContainerId span");
+                for (const node of nodes) {
+                    if (node.dataset?.path === data.path || node.textContent?.trim() === targetName) {
+                        node.click();
+                        break;
+                    }
+                }
+            }, 250);
+        }
     } catch (err) {
         resultCardEl.className = "starter-result is-warn";
         answerValueEl.textContent = "Error";

@@ -1,133 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Starter Setup | json-api-builder-http</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-            background: #f8fafc;
-            color: #0f172a;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 16px;
-            background: #fff;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        header .brand { font-weight: 700; color: #1d4ed8; text-decoration: none; }
-        header .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #dbeafe; color: #1e40af; font-weight: 600; }
-        header nav a { color: #2563eb; text-decoration: none; font-size: 13px; margin-right: 10px; }
-        header .root-label { margin-left: auto; font-size: 12px; color: #64748b; font-family: monospace; }
-        main {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 260px 320px 1fr;
-            gap: 10px;
-            padding: 10px;
-            min-height: 0;
-        }
-        .pane {
-            background: #fff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-            overflow: hidden;
-        }
-        .pane-header {
-            padding: 10px 12px;
-            border-bottom: 1px solid #e2e8f0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-weight: 600;
-            font-size: 13px;
-            background: #f8fafc;
-        }
-        .pane-actions { display: flex; align-items: center; gap: 6px; }
-        .pane-body { flex: 1; overflow: auto; padding: 10px; }
-        .pane-help {
-            flex: 1;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            text-align: center;
-            font-size: 13px;
-            line-height: 1.5;
-            color: #1e40af;
-            background: #eff6ff;
-        }
-        .pane.show-help .pane-help { display: flex; }
-        .pane.show-help .pane-content { display: none; }
-        .tree-item { padding: 5px 8px; border-radius: 6px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
-        .tree-folder { font-weight: 600; color: #334155; }
-        .tree-children { margin-left: 16px; }
-        .starter-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 8px 10px;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            margin-bottom: 8px;
-            font-size: 13px;
-        }
-        .starter-row.present { background: #f0fdf4; border-color: #bbf7d0; }
-        .starter-row.missing { background: #fef2f2; border-color: #fecaca; }
-        .status-pill {
-            font-size: 11px;
-            padding: 2px 7px;
-            border-radius: 999px;
-            font-weight: 600;
-        }
-        .present .status-pill { background: #dcfce7; color: #166534; }
-        .missing .status-pill { background: #fee2e2; color: #991b1b; }
-        textarea.code-view {
-            flex: 1;
-            width: 100%;
-            border: none;
-            outline: none;
-            resize: none;
-            padding: 12px;
-            font-family: Consolas, "Fira Code", monospace;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-        button {
-            border: 1px solid #cbd5e1;
-            background: #fff;
-            color: #0f172a;
-            border-radius: 6px;
-            padding: 4px 10px;
-            font-size: 12px;
-            cursor: pointer;
-        }
-        button.help-btn { padding: 2px 7px; font-weight: 700; color: #2563eb; border-color: #bfdbfe; background: #eff6ff; }
-        button.primary { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
-        footer {
-            padding: 6px 14px;
-            font-size: 12px;
-            color: #475569;
-            background: #fff;
-            border-top: 1px solid #e2e8f0;
-            display: flex;
-            justify-content: space-between;
-        }
-    </style>
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/header.css" />
+    <link rel="stylesheet" href="./styles/tree.css" />
+    <link rel="stylesheet" href="./styles/editor.css" />
+    <link rel="stylesheet" href="./styles/starter.css" />
+    <link rel="stylesheet" href="./styles/footer.css" />
 </head>
+
 <body>
     <header>
         <a class="brand" href="/">json-api-builder-http</a>
@@ -136,56 +21,47 @@
             <a href="/boilerPlate/menu.html">← Boilerplate</a>
             <a href="/studio/index.html">Studio</a>
         </nav>
-        <span id="rootDirLabel" class="root-label">Loading...</span>
+        <span id="rootDirLabelId" class="root-label">Loading...</span>
     </header>
 
     <main>
-        <section class="pane" id="paneSource">
+        <section class="pane" id="paneSourceId">
             <div class="pane-header">
                 <span>Source Tree</span>
                 <div class="pane-actions">
-                    <button class="help-btn" type="button" data-help-pane="paneSource" title="Help">?</button>
-                    <button id="refreshBtn" type="button" title="Refresh">↻</button>
+                    <button class="help-btn" type="button" data-help-pane="paneSourceId" title="Help">?</button>
+                    <button id="refreshBtnId" type="button" title="Refresh">↻</button>
                 </div>
             </div>
-            <div class="pane-help">
-                Shows the current files and folders in your project root.
-            </div>
-            <div id="sourceTree" class="pane-body pane-content">Loading...</div>
+            <div class="pane-help">Shows the current files and folders in your target project directory.</div>
+            <div class="pane-body pane-content" id="sourceTreeId">Loading...</div>
         </section>
 
-        <section class="pane" id="paneStarter">
+        <section class="pane" id="paneStarterId">
             <div class="pane-header">
-                <span>Mandated Root Items</span>
-                <div class="pane-actions">
-                    <button class="help-btn" type="button" data-help-pane="paneStarter" title="Help">?</button>
-                </div>
+                <span>Starter Items</span>
+                <button class="help-btn" type="button" data-help-pane="paneStarterId" title="Help">?</button>
             </div>
-            <div class="pane-help">
-                Checks required root files (app.js, .env, .env.local, package.json, README.md) and folders (public/, data/, dataStore/). Click Create for any missing item.
-            </div>
-            <div id="starterList" class="pane-body pane-content">Loading...</div>
+            <div class="pane-help">Click Create on any missing item to scaffold it into your project root.</div>
+            <div class="pane-body pane-content" id="starterListId">Checking...</div>
         </section>
 
-        <section class="pane" id="panePreview">
+        <section class="pane" id="panePreviewId">
             <div class="pane-header">
-                <span id="previewLabel">File Preview</span>
-                <div class="pane-actions">
-                    <button class="help-btn" type="button" data-help-pane="panePreview" title="Help">?</button>
-                </div>
+                <span id="previewLabelId">Created File Preview</span>
+                <button class="help-btn" type="button" data-help-pane="panePreviewId" title="Help">?</button>
             </div>
-            <div class="pane-help">
-                Displays the contents of any created root file when you click View.
-            </div>
-            <textarea id="previewEditor" class="code-view pane-content" readonly placeholder="Click View on any present file to inspect its contents."></textarea>
+            <div class="pane-help">Displays the content of the starter file you just created.</div>
+            <pre class="pane-body pane-content preview-code" id="previewEditorId">// Click Create on any missing starter item to preview it here.</pre>
         </section>
     </main>
 
     <footer>
-        <span>API: <code id="apiBaseLabel"></code></span>
-        <span id="statusText">Ready</span>
+        <span>API: <code id="apiBaseLabelId"></code></span>
+        <span id="statusTextId">Ready</span>
     </footer>
 
-    <script type="module" src="./js/starter.js"></script>
+    <script type="module" src="./js/index.js"></script>
 </body>
+
 </html>

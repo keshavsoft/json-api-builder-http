@@ -1,0 +1,9 @@
+footer {
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #475569;
+    background: #fff;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+}
