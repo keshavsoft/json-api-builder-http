@@ -24,7 +24,7 @@
   "author": "KeshavSoft",
   "dependencies": {
     "estree-printer": "^1.4.2",
-    "json-api-builder-input": "file:../../input/json-api-builder-input",
+    "json-api-builder-input": "^1.11.3",
     "qrcode-terminal": "^0.12.0"
   }
 }
