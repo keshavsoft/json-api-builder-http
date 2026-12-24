@@ -1,0 +1,112 @@
+#editorPaneId {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #dce2ea;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgb(15 23 42 / 5%);
+}
+
+#editorHeaderId {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 42px;
+    padding: 6px 12px;
+    border-bottom: 1px solid #edf0f4;
+    background: #fbfcfe;
+}
+
+#activeFilePathId {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#editorActionsId {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#deleteFileBtnId {
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid #dc2626;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#deleteFileBtnId:hover:not(:disabled) {
+    background: #fef2f2;
+}
+
+#deleteFileBtnId:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#saveFileBtnId {
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid #16a34a;
+    border-radius: 7px;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#saveFileBtnId:hover:not(:disabled) { background: #15803d; }
+#saveFileBtnId:disabled { opacity: 0.45; cursor: not-allowed; }
+
+#editorHostId {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#editorHostId .cm-editor {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    font-size: 13px;
+}
+
+#editorHostId .cm-editor.cm-focused { outline: none; }
+
+#editorHostId .cm-scroller {
+    overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    line-height: 1.5;
+}
+
+#editorFooterId {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 12px;
+    border-top: 1px solid #edf0f4;
+    background: #fbfcfe;
+    font-size: 11px;
+    color: #566276;
+}

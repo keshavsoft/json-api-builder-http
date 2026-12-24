@@ -1,0 +1,21 @@
+.tree-item {
+    padding: 3px 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.tree-item:hover {
+    background: #f1f5f9;
+}
+.tree-item.is-selected {
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 600;
+}
+.tree-folder {
+    font-weight: 600;
+    color: #334155;
+}
+.tree-children {
+    padding-left: 14px;
+}

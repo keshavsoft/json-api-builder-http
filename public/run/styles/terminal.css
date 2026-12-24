@@ -1,0 +1,16 @@
+.terminal {
+    flex: 1;
+    margin: 0;
+    padding: 14px;
+    overflow: auto;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+.log-line { white-space: pre-wrap; word-break: break-word; }
+.log-time { color: #64748b; margin-right: 8px; }
+.log-stdout { color: #e2e8f0; }
+.log-stderr { color: #fca5a5; }
+.log-system { color: #93c5fd; font-weight: 600; }

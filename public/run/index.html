@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Run &amp; Test | json-api-builder-http</title>
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/header.css" />
+    <link rel="stylesheet" href="./styles/controls.css" />
+    <link rel="stylesheet" href="./styles/terminal.css" />
+    <link rel="stylesheet" href="./styles/footer.css" />
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="/">json-api-builder-http</a>
+        <span class="badge">v13</span>
+        <nav>
+            <a href="/index.html">← Home</a>
+            <a href="/studio/index.html">Studio</a>
+        </nav>
+        <span id="rootDirLabelId" class="root-label">Loading...</span>
+    </header>
+
+    <main>
+        <section class="pane" id="paneControlsId">
+            <div class="pane-header">
+                <span>Command Runner</span>
+                <button class="help-btn" type="button" data-help-pane="paneControlsId" title="Help">?</button>
+            </div>
+            <div class="pane-help">
+                Runs <code>npm install</code> and <code>npm run start</code> directly inside your target folder using
+                Node.js <code>child_process.spawn</code> — zero external dependencies.
+            </div>
+            <div class="controls-bar">
+                <div class="btn-group">
+                    <button id="installBtnId" class="action-btn primary" type="button">Install (npm i)</button>
+                    <button id="startBtnId" class="action-btn success" type="button">Start (npm run start)</button>
+                    <button id="stopBtnId" class="action-btn danger" type="button" disabled>Stop</button>
+                    <button id="clearBtnId" class="action-btn" type="button">Clear Logs</button>
+                </div>
+                <span id="statusPillId" class="status-pill">idle</span>
+            </div>
+        </section>
+
+        <section class="pane grow" id="paneTerminalId">
+            <div class="pane-header">
+                <span>Terminal Output (Live SSE)</span>
+                <button class="help-btn" type="button" data-help-pane="paneTerminalId" title="Help">?</button>
+            </div>
+            <div class="pane-help">
+                Streams real-time <code>stdout</code> and <code>stderr</code> from Windows directly to your browser.
+            </div>
+            <pre id="terminalOutputId" class="terminal"></pre>
+        </section>
+    </main>
+
+    <footer>
+        <span>API: <code id="apiBaseLabelId"></code></span>
+        <span id="runnerMetaId">Ready</span>
+    </footer>
+
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

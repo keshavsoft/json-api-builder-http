@@ -1,0 +1,4 @@
+[
+    { "id": "refreshBtnId", "event": "click", "action": "loadStarter" },
+    { "selector": ".help-btn", "event": "click", "action": "toggleHelp" }
+]

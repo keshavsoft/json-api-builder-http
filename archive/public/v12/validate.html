@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Repo Validation | json-api-builder-http</title>
+    <style>
+        :root { --ink: #182230; --muted: #617083; --line: #dce2ea; --blue: #1d4ed8; --ok: #15803d; --bad: #dc2626; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font: 15px/1.6 system-ui, -apple-system, Segoe UI, sans-serif; color: var(--ink); background: #f5f7fb; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+        a { color: var(--blue); text-decoration: none; font-weight: 600; }
+        a:hover { text-decoration: underline; }
+        main { max-width: 780px; margin: 32px auto; padding: 0 20px 48px; }
+        h1 { margin: 0 0 6px; font-size: 26px; }
+        .sub { color: var(--muted); margin: 0 0 20px; }
+        .summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 16px; }
+        .list { display: grid; gap: 10px; }
+        .card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+        .card.ok { border-left: 4px solid var(--ok); }
+        .card.bad { border-left: 4px solid var(--bad); }
+        .name { font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+        .detail { color: var(--muted); font-size: 13px; }
+        .badge { font-weight: 700; font-size: 12px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+        .ok .badge { background: #dcfce7; color: var(--ok); }
+        .bad .badge { background: #fee2e2; color: var(--bad); }
+        button { height: 32px; padding: 0 12px; border: 1px solid #2563eb; border-radius: 7px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="./checks/index.html">← Data &amp; Checks</a>
+        <span id="apiLabelId" style="font-size:12px;color:#64748b;">API: /api/v10</span>
+    </header>
+    <main>
+        <h1>Repo Health Check</h1>
+        <p class="sub">Validates mandatory files and <code>package.json</code> rules inside <code>config.rootDir</code>.</p>
+        <div class="summary">
+            <span id="summaryId">Loading...</span>
+            <button id="refreshBtnId" type="button">Re-check</button>
+        </div>
+        <div id="checksId" class="list"></div>
+    </main>
+
+    <script type="module">
+        import { API_BASE } from "./studio/js/config.js";
+        document.getElementById("apiLabelId").textContent = `API: ${API_BASE}`;
+
+        const slugMap = {
+            "package.json": "packageJson",
+            "package.json type": "moduleType",
+            "package.json main": "mainEntry",
+            ".env": "envFile",
+            "data/": "dataFolder",
+            "app.js": "appFile"
+        };
+
+        const run = async () => {
+            const res = await fetch(`${API_BASE}/validate`);
+            const data = await res.json();
+            document.getElementById("summaryId").textContent = `${data.summary} — ${data.rootDir}`;
+            const host = document.getElementById("checksId");
+            host.replaceChildren();
+            for (const c of data.checks) {
+                const slug = slugMap[c.name];
+                const card = document.createElement(slug ? "a" : "div");
+                if (slug) card.href = `${API_BASE}/validate/${slug}.html`;
+                card.className = `card ${c.ok ? "ok" : "bad"}`;
+                card.style.color = "inherit";
+                card.style.textDecoration = "none";
+                card.innerHTML = `<div><div class="name"></div><div class="detail"></div></div><span class="badge"></span>`;
+                card.querySelector(".name").textContent = c.name;
+                card.querySelector(".detail").textContent = c.detail;
+                card.querySelector(".badge").textContent = c.ok ? "PASS" : "MISSING";
+                host.append(card);
+            }
+        };
+
+        document.getElementById("refreshBtnId").addEventListener("click", run);
+        run();
+    </script>
+</body>
+
+</html>

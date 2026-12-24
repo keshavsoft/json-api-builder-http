@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Starter Setup | json-api-builder-http</title>
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/header.css" />
+    <link rel="stylesheet" href="./styles/tree.css" />
+    <link rel="stylesheet" href="./styles/editor.css" />
+    <link rel="stylesheet" href="./styles/starter.css" />
+    <link rel="stylesheet" href="./styles/footer.css" />
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="/">json-api-builder-http</a>
+        <span class="badge">v12</span>
+        <nav>
+            <a href="/boilerPlate/menu.html">← Boilerplate</a>
+            <a href="/studio/index.html">Studio</a>
+        </nav>
+        <span id="rootDirLabelId" class="root-label">Loading...</span>
+    </header>
+
+    <main>
+        <section class="pane" id="paneSourceId">
+            <div class="pane-header">
+                <span>Source Tree</span>
+                <div class="pane-actions">
+                    <button class="help-btn" type="button" data-help-pane="paneSourceId" title="Help">?</button>
+                    <button id="refreshBtnId" type="button" title="Refresh">↻</button>
+                </div>
+            </div>
+            <div class="pane-help">Shows the current files and folders in your target project directory.</div>
+            <div class="pane-body pane-content" id="sourceTreeId">Loading...</div>
+        </section>
+
+        <section class="pane" id="paneStarterId">
+            <div class="pane-header">
+                <span>Starter Items</span>
+                <button class="help-btn" type="button" data-help-pane="paneStarterId" title="Help">?</button>
+            </div>
+            <div class="pane-help">Click Create on any missing item to scaffold it into your project root.</div>
+            <div class="pane-body pane-content" id="starterListId">Checking...</div>
+        </section>
+
+        <section class="pane" id="panePreviewId">
+            <div class="pane-header">
+                <span id="previewLabelId">Created File Preview</span>
+                <button class="help-btn" type="button" data-help-pane="panePreviewId" title="Help">?</button>
+            </div>
+            <div class="pane-help">Displays the content of the starter file you just created.</div>
+            <pre class="pane-body pane-content preview-code" id="previewEditorId">// Click Create on any missing starter item to preview it here.</pre>
+        </section>
+    </main>
+
+    <footer>
+        <span>API: <code id="apiBaseLabelId"></code></span>
+        <span id="statusTextId">Ready</span>
+    </footer>
+
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

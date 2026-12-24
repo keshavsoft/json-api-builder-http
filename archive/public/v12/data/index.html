@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Inspector | json-api-builder-http</title>
+    <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/header.css">
+    <link rel="stylesheet" href="./styles/tree.css">
+    <link rel="stylesheet" href="./styles/splitter.css">
+    <link rel="stylesheet" href="./styles/editor.css">
+    <link rel="stylesheet" href="./styles/footer.css">
+    <link rel="stylesheet" href="./styles/qa.css">
+</head>
+
+<body>
+    <header id="topbarId">
+        <div id="brandWrapId">
+            <span id="brandId">json-api-builder-http</span>
+            <span id="versionBadgeId">v12</span>
+            <a id="checksLinkId" href="../checks/index.html" style="font-size:12px;font-weight:600;color:#1d4ed8;text-decoration:none;white-space:nowrap;">← Data &amp; Checks</a>
+            <a id="homeLinkId" href="../index.html" style="font-size:12px;font-weight:600;color:#1d4ed8;text-decoration:none;white-space:nowrap;">Home</a>
+            <a id="studioLinkId" href="../studio/index.html" style="font-size:12px;font-weight:600;color:#1d4ed8;text-decoration:none;white-space:nowrap;">Studio</a>
+            <span id="rootDirId" title="Target directory (config.rootDir)">Loading...</span>
+        </div>
+    </header>
+
+    <main id="workspaceId">
+        <aside id="treePaneId" aria-label="Project Tree">
+            <div id="treeHeaderId">
+                <span>Project Tree</span>
+                <button id="refreshTreeBtnId" type="button" title="Refresh tree from disk">↻</button>
+            </div>
+            <div id="treeContainerId"></div>
+            <footer id="treeFooterId">
+                <span>Target: <code id="targetPathId">/</code></span>
+                <span id="treeStatsId">0 items</span>
+            </footer>
+        </aside>
+
+        <div id="splitterId" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
+
+        <section id="editorPaneId" aria-label="CodeMirror Editor">
+            <div id="editorHeaderId">
+                <span id="activeFilePathId">No file selected</span>
+                <div id="editorActionsId">
+                    <button id="saveFileBtnId" type="button" disabled>Save</button>
+                </div>
+            </div>
+            <div id="editorHostId"></div>
+            <footer id="editorFooterId">
+                <span id="editorMetaFileId">No file open</span>
+                <span id="editorMetaLinesId">0 lines</span>
+            </footer>
+        </section>
+
+        <aside id="qaPaneId" aria-label="Data Q&A">
+            <div id="qaHeaderId">
+                <span>Data Q&amp;A</span>
+                <button id="dataQaRefreshBtnId" type="button" title="Re-check /api/v10/data">↻</button>
+            </div>
+
+            <div id="qaBodyId">
+                <label class="qa-label" for="qaQuestionSelectId">Select a question</label>
+                <select id="qaQuestionSelectId" class="qa-select">
+                    <option value="exists">Is data/ folder present?</option>
+                    <option value="count">How many files are inside data/?</option>
+                    <option value="onlyJson">Are all files inside data/ .json?</option>
+                </select>
+
+                <div id="qaResultCardId" class="qa-result">
+                    <span class="qa-result-label">Answer</span>
+                    <strong id="qaAnswerValueId" class="qa-answer-value">Checking...</strong>
+                    <p id="qaAnswerDetailId" class="qa-answer-detail">Loading from /api/v10/data</p>
+                    <ul id="qaAnswerListId" class="qa-answer-list"></ul>
+                </div>
+            </div>
+
+            <footer id="qaFooterId">
+                <span>Endpoint: <code>GET /api/v10/data</code></span>
+            </footer>
+        </aside>
+    </main>
+
+    <footer id="statusbarId">
+        <span>Target folder: <code id="selectedFolderId">/</code> · API: <code id="apiBaseId">/api/v1</code></span>
+        <span id="statusId">Ready</span>
+    </footer>
+
+    <script type="module" src="./js/index.js"></script>
+    <script type="module" src="./js/qa.js"></script>
+</body>
+
+</html>
