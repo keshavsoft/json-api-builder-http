@@ -1,14 +1,5 @@
 # Developer Guide
 
-## Quick Links
-
-- **README:** [README.md](./README.md)
-- **NPM Package:** https://www.npmjs.com/package/json-api-builder-http ([package.json](./package.json))
-- **Docs (GitHub Pages):** https://keshavsoft.github.io/json-api-builder-http/ ([docs/index.html](./docs/index.html))
-- **Perfect Repo Guide:** [docs/perfect-repo.html](./docs/perfect-repo.html)
-- **API v10 Reference:** [docs/api/v10/index.html](./docs/api/v10/index.html)
-- **GitHub Repository:** https://github.com/keshavsoft/json-api-builder-http
-
 ## Local Development & Testing
 
 1. **Link the local `input` repo (when testing unpublished `json-api-builder-input` changes):**

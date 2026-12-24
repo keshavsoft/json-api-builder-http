@@ -1,44 +1,24 @@
 # json-api-builder-http
 
-A local **Node.js HTTP CLI & CodeMirror 6 Studio** for building Hono JSON APIs directly in `process.cwd()`, powered by **`json-api-builder-input-templates`** (Single Source of Truth) and **`estree-printer`**.
+Build **Hono JSON APIs** right inside your folder — launch a local **CodeMirror 6 Studio** with a single command, generate clean code from AST templates, and stay in full control of every file.
 
-## Links
-
-- **NPM:** https://www.npmjs.com/package/json-api-builder-http
-- **GitHub:** https://github.com/keshavsoft/json-api-builder-http
-- **GitHub Pages (Docs):** https://keshavsoft.github.io/json-api-builder-http/
-- **Issues:** https://github.com/keshavsoft/json-api-builder-http/issues
-- **Local Docs & Guides:**
-  - [Developer Guide](./developer.md) (`developer.md`)
-  - [Docs Home](./docs/index.html)
-  - [Perfect Repo Guide](./docs/perfect-repo.html)
-  - [API v10 Reference](./docs/api/v10/index.html)
-  - [Package Manifest](./package.json) (`package.json`)
-- **Companion Repos & Packages:**
-  - Umbrella Input (`templates` + `snippets` + starter files): https://github.com/keshavsoft/json-api-builder-input
-  - Templates (`Program` ASTs): https://github.com/keshavsoft/json-api-builder-input-templates
-  - Snippets (spliceable statement ASTs): https://github.com/keshavsoft/json-api-builder-input-snippets
-  - ESTree Printer (`1.4.2`): https://github.com/keshavsoft/estree-printer
-  - AST Studio Browser Extension: https://github.com/keshavsoft/browser-ext-ast-to-js
-
-## The Story
-
-- **One root barrel (`src/index.js`):** `package.json` and `bin/cli.js` point to `src/index.js`, so upgrading `v8` → `v9` → `v10` never touches `package.json`.
-- **Generalized target directory (`config.rootDir`):** Defaults to `process.cwd()`, overridable via `--dir <path>`, `TARGET_DIR`, or `createServer({ rootDir })`. Every write is guarded by `resolveInsideRoot()`.
-- **Single Source of Truth for templates:** `src/v9/templates/index.js` recursively discovers every ESTree `Program` AST from `json-api-builder-input-templates` and prints it with **`estree-printer`** (clean `};` formatting, no stray `;` lines).
-- **Bulk DataStore & JSON-only `/data`:** One click on **`+ DataStore`** creates `<folder>/dataStore/` with every `dataStore/*` template, and creating files inside `/data` enforces `.json`-only files.
-- **Modular ID-driven CodeMirror 6 Studio (`public/`):** Lightweight offline CodeMirror 6 bundle (zero Web Workers), 6 small ID-driven CSS files, focused `actions/` modules, `<datalist>` filename hints (`app.js`, `routes.js`, `end-points.js`), explicit `/` (Root) selection, and safe delete buttons. Previous UI snapshots are preserved under `public/v1/`–`public/v4/`.
-
-## Run
+## Quick Start
 
 ```bash
 cd my-api-folder
 npx json-api-builder-http
-# or locally:
-npx D:\KeshavSoftRepos\dec\23-1\builder\json-api-builder-http
 ```
 
-Open **http://localhost:3002** in your browser. Override port with `PORT` or target folder with `--dir <path>`.
+Open **http://localhost:3002** in your browser. Override the port with `PORT` or target a different folder with `--dir <path>`.
+
+## The Story
+
+Starting a new Hono JSON API usually means copying boilerplate, wiring routes by hand, and juggling data files. **`json-api-builder-http`** turns any empty folder into a guided studio:
+
+1. **One command, zero setup:** Runs directly on `process.cwd()` using pure `node:http` and an offline CodeMirror 6 bundle (no heavy frameworks or Web Workers).
+2. **Real AST-backed templates:** Pulls `Program` ASTs from [`json-api-builder-input`](https://github.com/keshavsoft/json-api-builder-input) ([templates](https://github.com/keshavsoft/json-api-builder-input-templates) & [snippets](https://github.com/keshavsoft/json-api-builder-input-snippets)) and prints crisp JavaScript with [`estree-printer`](https://github.com/keshavsoft/estree-printer).
+3. **Built for Hono JSON APIs:** One-click **`+ DataStore`** scaffolding generates `<folder>/dataStore/`, while `/data` stays strictly `.json`-only.
+4. **Safe by design:** Every read and write is guarded inside your target directory by `resolveInsideRoot()`, and folder deletion only allows empty folders.
 
 ## API (`/api/v1`)
 
@@ -46,7 +26,7 @@ Open **http://localhost:3002** in your browser. Override port with `PORT` or tar
 |---|---|---|
 | `GET` | `/api/v1/info` | Server version, `apiBase`, `rootDir`, templates source metadata |
 | `GET` | `/api/v1/tree` | Fresh nested object tree of `config.rootDir` |
-| `GET` | `/api/v1/templates` | Lists every discovered template from `json-api-builder-input-templates` |
+| `GET` | `/api/v1/templates` | Lists discovered templates from `json-api-builder-input-templates` |
 | `GET` | `/api/v1/fileRead?path=...` | Reads a file for CodeMirror 6 |
 | `POST` | `/api/v1/folderCreate` | Creates a folder (`{ "path": "api/clinics" }`) |
 | `POST` | `/api/v1/folderDelete` | Deletes an **empty** folder only (`409` if non-empty) |
@@ -60,16 +40,11 @@ Open **http://localhost:3002** in your browser. Override port with `PORT` or tar
 ```text
 json-api-builder-http/
 ├── bin/cli.js                  # Calls src/index.js
-├── src/
-│   ├── index.js                # Points to latest version (./v9/)
-│   ├── v1/ .. v8/              # Previous versions preserved
-│   └── v9/                     # Latest /api/v1/* folder-per-endpoint backend
-├── public/
-│   ├── index.html              # Latest v5 UI (CodeMirror 6 Studio)
-│   ├── styles/                 # Modular ID-driven CSS (base, header, tree, splitter, editor, footer)
-│   ├── js/                     # config.js (API_BASE) + modular addListeners/actions/
-│   ├── lib/codemirror.js       # Local offline CodeMirror 6 bundle
-│   └── v1/ .. v4/              # Previous UI snapshots preserved
-└── docs/
-    └── index.html              # GitHub Pages landing page
+├── src/                        # Root barrel (src/index.js) + versioned HTTP backends
+├── public/                     # Offline CodeMirror 6 Studio (HTML, modular CSS/JS)
+└── docs/                       # GitHub Pages documentation
 ```
+
+---
+
+Looking to contribute? See the [Developer Guide](./developer.md). Full documentation lives on [GitHub Pages](https://keshavsoft.github.io/json-api-builder-http/).
