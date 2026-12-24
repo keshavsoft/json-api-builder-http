@@ -1,0 +1,7 @@
+[
+    { "id": "installBtnId", "event": "click", "action": "runInstall" },
+    { "id": "startBtnId", "event": "click", "action": "startApp" },
+    { "id": "stopBtnId", "event": "click", "action": "stopApp" },
+    { "id": "clearBtnId", "event": "click", "action": "clearLogs" },
+    { "selector": ".help-btn", "event": "click", "action": "toggleHelp" }
+]

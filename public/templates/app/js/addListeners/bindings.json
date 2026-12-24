@@ -1,0 +1,6 @@
+[
+    { "id": "groupSelectId", "event": "change", "action": "renderSelectedGroup" },
+    { "id": "placeGroupBtnId", "event": "click", "action": "placeGroup" },
+    { "id": "refreshTreeBtnId", "event": "click", "action": "loadAppTemplates" },
+    { "selector": ".help-btn", "event": "click", "action": "toggleHelp" }
+]

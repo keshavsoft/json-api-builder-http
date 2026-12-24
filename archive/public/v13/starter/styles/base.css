@@ -1,0 +1,84 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f8fafc;
+    color: #0f172a;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 260px 320px 1fr;
+    gap: 10px;
+    padding: 10px;
+    min-height: 0;
+}
+.pane {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+.pane-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-weight: 600;
+    font-size: 13px;
+    background: #f8fafc;
+}
+.pane-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+.pane-body {
+    flex: 1;
+    overflow: auto;
+    padding: 10px;
+    font-size: 13px;
+}
+.pane-help {
+    display: none;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #1e40af;
+    background: #eff6ff;
+}
+.show-help .pane-help { display: flex; }
+.show-help .pane-content { display: none !important; }
+button {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #0f172a;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+button.help-btn {
+    padding: 2px 7px;
+    font-weight: 700;
+    color: #2563eb;
+    border-color: #bfdbfe;
+    background: #eff6ff;
+}
+button.primary {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+    font-weight: 600;
+}

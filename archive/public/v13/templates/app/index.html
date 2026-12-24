@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Templates · app | json-api-builder-http</title>
+    <link rel="stylesheet" href="./styles/app.css">
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="/">json-api-builder-http</a>
+        <span class="badge">v13</span>
+        <nav>
+            <a href="/templates/index.html">← Templates</a>
+            <a href="/index.html">Home</a>
+            <a href="/studio/index.html">Studio</a>
+        </nav>
+        <span id="rootDirLabelId" class="root-label">Preview UI (frontend only)</span>
+    </header>
+
+    <main>
+        <section class="pane">
+            <div class="pane-header">
+                <span>Project Root Tree</span>
+            </div>
+            <div class="pane-body" id="treeBodyId">
+                <div class="tree-item tree-folder">📁 data</div>
+                <div class="tree-item tree-folder">📁 public</div>
+                <div class="tree-item">📄 .env</div>
+                <div class="tree-item">📄 app.js</div>
+                <div class="tree-item">📄 package.json</div>
+                <div class="tree-item">📄 README.md</div>
+            </div>
+        </section>
+
+        <section class="pane">
+            <div class="pane-header">
+                <span>app Templates (crud/hono)</span>
+            </div>
+            <div class="pane-body" id="tplListId">
+                <div class="tpl-row">
+                    <div>
+                        <div class="name">read.js</div>
+                        <div class="desc">GET handler reading JSON data</div>
+                    </div>
+                    <button class="place-btn" type="button" disabled title="Backend not wired yet">Place</button>
+                </div>
+                <div class="tpl-row">
+                    <div>
+                        <div class="name">create.js</div>
+                        <div class="desc">POST handler appending JSON record</div>
+                    </div>
+                    <button class="place-btn" type="button" disabled title="Backend not wired yet">Place</button>
+                </div>
+                <div class="tpl-row">
+                    <div>
+                        <div class="name">update.js</div>
+                        <div class="desc">PUT handler updating JSON record</div>
+                    </div>
+                    <button class="place-btn" type="button" disabled title="Backend not wired yet">Place</button>
+                </div>
+                <div class="tpl-row">
+                    <div>
+                        <div class="name">delete.js</div>
+                        <div class="desc">DELETE handler removing JSON record</div>
+                    </div>
+                    <button class="place-btn" type="button" disabled title="Backend not wired yet">Place</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="pane">
+            <div class="pane-header">
+                <span id="previewTitleId">Template Preview</span>
+            </div>
+            <pre class="pane-body preview-code" id="previewBodyId">// Frontend mockup — no backend wired yet.
+// Next step: connect each app template button to
+// src/v13/api/templates/app/&lt;name&gt;/index.js
+// reading directly from json-api-builder-input (crud/hono).</pre>
+        </section>
+    </main>
+
+    <footer>
+        <span>Templates → app (frontend preview)</span>
+        <span>Backend wiring paused until you approve the look &amp; feel.</span>
+    </footer>
+</body>
+
+</html>

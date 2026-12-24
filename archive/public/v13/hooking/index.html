@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hooking Menu | json-api-builder-http</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            background: #fff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        header .brand {
+            font-weight: 700;
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+        header .badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 600;
+        }
+        header nav a {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 13px;
+            margin-right: 10px;
+        }
+        main {
+            max-width: 820px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 16px;
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 24px;
+        }
+        .intro {
+            margin: 0 0 24px;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .card:hover {
+            border-color: #2563eb;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+        }
+        .card h2 {
+            margin: 0 0 8px;
+            font-size: 18px;
+            color: #1d4ed8;
+        }
+        .card p {
+            margin: 0 0 12px;
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.5;
+        }
+        .card code {
+            font-size: 12px;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="brand" href="/">json-api-builder-http</a>
+        <span class="badge">v12</span>
+        <nav>
+            <a href="/">← Home</a>
+            <a href="/studio/index.html">Studio</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Hooking</h1>
+        <p class="intro">
+            Connect your generated route and endpoint files cleanly into the app. Start at the root with
+            <code>app.js</code>, then drill into every <code>end-points.js</code> file across the project.
+        </p>
+
+        <div class="cards">
+            <a class="card" href="/hooking/start/index.html">
+                <h2>Start →</h2>
+                <p>
+                    Scans the project root and its immediate folders for hookable files
+                    (<code>routes.js</code>, <code>end-points.js</code>) defined in
+                    <code>json-api-builder-input/v11</code>, so you can preview them side-by-side with
+                    <code>app.js</code> and hook them in.
+                </p>
+                <code>/api/v11/hooking/start/check</code>
+            </a>
+
+            <a class="card" href="/hooking/end/index.html">
+                <h2>End →</h2>
+                <p>
+                    Recursively scans the entire repository at any folder depth for
+                    <code>end-points.js</code> files only. Shows the full filtered tree so you can inspect
+                    each file and prepare snippets to hook in.
+                </p>
+                <code>/api/v11/hooking/end/check</code>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

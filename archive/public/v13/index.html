@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>json-api-builder-http</title>
+    <style>
+        :root {
+            --ink: #0f172a;
+            --muted: #475569;
+            --subtle: #64748b;
+            --line: #e2e8f0;
+            --blue: #1d4ed8;
+            --blue-soft: #eff6ff;
+            --bg: #f8fafc;
+            --card: #ffffff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font: 15px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 28px;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            flex-wrap: wrap;
+        }
+        .brand {
+            font-weight: 700;
+            color: var(--blue);
+            text-decoration: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 600;
+        }
+        .root-dir {
+            font-size: 12px;
+            color: var(--subtle);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        main {
+            max-width: 880px;
+            width: 100%;
+            margin: 48px auto;
+            padding: 0 24px 64px;
+            flex: 1;
+        }
+        .hero {
+            margin-bottom: 32px;
+        }
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: clamp(26px, 4vw, 34px);
+            line-height: 1.18;
+            letter-spacing: -0.025em;
+        }
+        .hero p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 620px;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 36px;
+        }
+        .stat {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .stat .label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--subtle);
+            margin-bottom: 4px;
+        }
+        .stat .value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .stat .value.sm {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        @media (max-width: 640px) {
+            .summary, .grid { grid-template-columns: 1fr; }
+        }
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 22px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            color: var(--ink);
+            text-decoration: none;
+            transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+        }
+        .card:hover {
+            border-color: var(--blue);
+            background: var(--blue-soft);
+            box-shadow: 0 4px 14px rgba(29, 78, 216, 0.07);
+        }
+        .step {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--subtle);
+        }
+        .card strong {
+            color: var(--blue);
+            font-size: 18px;
+        }
+        .card span {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+        footer {
+            max-width: 880px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 18px 24px 32px;
+            border-top: 1px solid var(--line);
+            font-size: 12px;
+            color: var(--subtle);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="./index.html">
+            <span>json-api-builder-http</span>
+            <span class="badge" id="versionBadgeId">v12</span>
+        </a>
+        <span class="root-dir" id="rootDirId">Loading...</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Build your Hono JSON API, step by step.</h1>
+            <p>
+                Every folder on disk becomes a guided workspace: start with boilerplate, hook routes cleanly into
+                <code>app.js</code>, verify your data rules, and edit files live in CodeMirror&nbsp;6.
+            </p>
+        </section>
+
+        <section class="summary" aria-label="Project Summary">
+            <div class="stat">
+                <div class="label">Folders</div>
+                <div class="value" id="folderCountId">—</div>
+            </div>
+            <div class="stat">
+                <div class="label">Files</div>
+                <div class="value" id="fileCountId">—</div>
+            </div>
+            <div class="stat">
+                <div class="label">Project Status</div>
+                <div class="value sm" id="projectStatusId">Checking...</div>
+            </div>
+        </section>
+
+        <section class="grid" aria-label="Workflow">
+            <a class="card" href="./boilerPlate/menu.html">
+                <div class="step">01 · Start</div>
+                <strong>Boilerplate →</strong>
+                <span>Check required root files and scaffold your starter Hono project in one click.</span>
+            </a>
+
+            <a class="card" href="./templates/index.html">
+                <div class="step">02 · Place</div>
+                <strong>Templates →</strong>
+                <span>Place <code>app</code>, <code>routes</code>, and <code>endPoints</code> files from <code>json-api-builder-input</code>.</span>
+            </a>
+
+            <a class="card" href="./hooking/index.html">
+                <div class="step">03 · Connect</div>
+                <strong>Hooking →</strong>
+                <span>Wire generated <code>routes.js</code> and <code>end-points.js</code> files cleanly into <code>app.js</code>.</span>
+            </a>
+
+            <a class="card" href="./checks/index.html">
+                <div class="step">04 · Verify</div>
+                <strong>Data &amp; Checks →</strong>
+                <span>Inspect <code>data/</code>, run repo validation rules, and check local browser storage.</span>
+            </a>
+
+            <a class="card" href="./studio/index.html">
+                <div class="step">05 · Build</div>
+                <strong>Studio →</strong>
+                <span>Browse the full project tree, create template files, and edit code in CodeMirror&nbsp;6.</span>
+            </a>
+
+            <a class="card" href="./run/index.html">
+                <div class="step">06 · Run &amp; Test</div>
+                <strong>Command Runner →</strong>
+                <span>Install dependencies (<code>npm i</code>), start <code>app.js</code>, and watch live terminal output.</span>
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <span id="apiFooterId">API: /api/v12</span>
+        <span>Open any step above to enter its dedicated menu.</span>
+    </footer>
+
+    <script type="module">
+        const countTree = (node) => {
+            let folders = 0;
+            let files = 0;
+            if (!node || typeof node !== "object") return { folders, files };
+            const entries = Array.isArray(node.children)
+                ? node.children
+                : Object.entries(node).map(([name, val]) =>
+                    val && typeof val === "object" ? { type: "directory", name, children: val } : { type: "file", name }
+                );
+            for (const item of entries) {
+                if (item && (item.type === "directory" || item.type === "folder")) {
+                    folders += 1;
+                    const sub = countTree(item.children || []);
+                    folders += sub.folders;
+                    files += sub.files;
+                } else {
+                    files += 1;
+                }
+            }
+            return { folders, files };
+        };
+
+        try {
+            const infoRes = await fetch("/api/v13/info");
+            if (infoRes.ok) {
+                const info = await infoRes.json();
+                if (info.rootDir) document.getElementById("rootDirId").textContent = info.rootDir;
+                if (info.version) document.getElementById("versionBadgeId").textContent = info.version;
+                if (info.apiBase) document.getElementById("apiFooterId").textContent = `API: ${info.apiBase}`;
+            }
+        } catch {
+            document.getElementById("rootDirId").textContent = "";
+        }
+
+        try {
+            const treeRes = await fetch("/api/v13/tree");
+            if (treeRes.ok) {
+                const data = await treeRes.json();
+                const { folders, files } = countTree(data.tree ?? data);
+                document.getElementById("folderCountId").textContent = folders;
+                document.getElementById("fileCountId").textContent = files;
+                document.getElementById("projectStatusId").textContent =
+                    folders === 0 && files === 0
+                        ? "Empty — begin with 01 · Boilerplate"
+                        : `${folders + files} items on disk`;
+            } else {
+                document.getElementById("projectStatusId").textContent = "Ready";
+            }
+        } catch {
+            document.getElementById("projectStatusId").textContent = "Ready";
+        }
+    </script>
+</body>
+
+</html>

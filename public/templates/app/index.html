@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Templates · app | json-api-builder-http</title>
+    <link rel="stylesheet" href="./styles/app.css">
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="/">json-api-builder-http</a>
+        <span class="badge">v14</span>
+        <nav>
+            <a href="/templates/index.html">← Templates</a>
+            <a href="/index.html">Home</a>
+            <a href="/studio/index.html">Studio</a>
+        </nav>
+        <span id="rootDirLabelId" class="root-label">Loading...</span>
+    </header>
+
+    <main>
+        <section class="pane" id="paneTreeId">
+            <div class="pane-header">
+                <span>Project Root Tree</span>
+                <div class="pane-actions">
+                    <button class="help-btn" type="button" data-help-pane="paneTreeId" title="Help">?</button>
+                    <button id="refreshTreeBtnId" type="button" title="Refresh">↻</button>
+                </div>
+            </div>
+            <div class="pane-help">Shows files and folders in your target project directory. Click any file to preview it.</div>
+            <div class="pane-body pane-content" id="treeBodyId">Loading...</div>
+        </section>
+
+        <section class="pane" id="paneTemplatesId">
+            <div class="pane-header">
+                <span>app Templates</span>
+                <button class="help-btn" type="button" data-help-pane="paneTemplatesId" title="Help">?</button>
+            </div>
+            <div class="pane-help">Pick a template group from the dropdown to see its files, then click Place to write them to disk.</div>
+            <div class="pane-body pane-content">
+                <div class="group-bar">
+                    <select id="groupSelectId" class="group-select" aria-label="Template group"></select>
+                    <button id="placeGroupBtnId" class="place-btn" type="button">Place</button>
+                </div>
+                <div id="tplListId">Loading...</div>
+            </div>
+        </section>
+
+        <section class="pane" id="panePreviewId">
+            <div class="pane-header">
+                <span id="previewTitleId">Template Preview</span>
+                <button class="help-btn" type="button" data-help-pane="panePreviewId" title="Help">?</button>
+            </div>
+            <div class="pane-help">Displays the contents of the file you placed or selected.</div>
+            <pre class="pane-body pane-content preview-code" id="previewBodyId">// Select a group from the dropdown, click Place, or click any file to preview it.</pre>
+        </section>
+    </main>
+
+    <footer>
+        <span>API: <code id="apiBaseLabelId"></code></span>
+        <span id="statusTextId">Ready</span>
+    </footer>
+
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

@@ -207,26 +207,32 @@
                 <span>Check required root files and scaffold your starter Hono project in one click.</span>
             </a>
 
+            <a class="card" href="./templates/index.html">
+                <div class="step">02 · Place</div>
+                <strong>Templates →</strong>
+                <span>Place <code>app</code>, <code>routes</code>, and <code>endPoints</code> files from <code>json-api-builder-input</code>.</span>
+            </a>
+
             <a class="card" href="./hooking/index.html">
-                <div class="step">02 · Connect</div>
+                <div class="step">03 · Connect</div>
                 <strong>Hooking →</strong>
                 <span>Wire generated <code>routes.js</code> and <code>end-points.js</code> files cleanly into <code>app.js</code>.</span>
             </a>
 
             <a class="card" href="./checks/index.html">
-                <div class="step">03 · Verify</div>
+                <div class="step">04 · Verify</div>
                 <strong>Data &amp; Checks →</strong>
                 <span>Inspect <code>data/</code>, run repo validation rules, and check local browser storage.</span>
             </a>
 
             <a class="card" href="./studio/index.html">
-                <div class="step">04 · Build</div>
+                <div class="step">05 · Build</div>
                 <strong>Studio →</strong>
                 <span>Browse the full project tree, create template files, and edit code in CodeMirror&nbsp;6.</span>
             </a>
 
             <a class="card" href="./run/index.html">
-                <div class="step">05 · Run &amp; Test</div>
+                <div class="step">06 · Run &amp; Test</div>
                 <strong>Command Runner →</strong>
                 <span>Install dependencies (<code>npm i</code>), start <code>app.js</code>, and watch live terminal output.</span>
             </a>
@@ -262,7 +268,7 @@
         };
 
         try {
-            const infoRes = await fetch("/api/v12/info");
+            const infoRes = await fetch("/api/v14/info");
             if (infoRes.ok) {
                 const info = await infoRes.json();
                 if (info.rootDir) document.getElementById("rootDirId").textContent = info.rootDir;
@@ -274,7 +280,7 @@
         }
 
         try {
-            const treeRes = await fetch("/api/v12/tree");
+            const treeRes = await fetch("/api/v14/tree");
             if (treeRes.ok) {
                 const data = await treeRes.json();
                 const { folders, files } = countTree(data.tree ?? data);

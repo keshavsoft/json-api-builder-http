@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data &amp; Checks | json-api-builder-http</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font: 15px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #f8fafc; color: #0f172a; min-height: 100vh; display: flex; flex-direction: column; }
+        header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: #fff; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+        header .brand { font-weight: 700; color: #1d4ed8; text-decoration: none; }
+        header .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #dbeafe; color: #1e40af; font-weight: 600; }
+        header nav a { color: #2563eb; text-decoration: none; font-size: 13px; margin-right: 12px; font-weight: 500; }
+        header nav a:hover { text-decoration: underline; }
+        main { max-width: 880px; width: 100%; margin: 40px auto; padding: 0 20px 56px; }
+        h1 { margin: 0 0 8px; font-size: 26px; }
+        h2.section { margin: 32px 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; }
+        .intro { margin: 0 0 24px; color: #475569; font-size: 14px; line-height: 1.5; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+        .card { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; transition: border-color .15s, box-shadow .15s; }
+        .card:hover { border-color: #2563eb; box-shadow: 0 4px 12px rgba(37,99,235,.08); }
+        .card strong { display: block; margin-bottom: 6px; font-size: 16px; color: #1d4ed8; }
+        .card span { font-size: 13px; color: #475569; line-height: 1.5; }
+        code { font-size: 12px; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0f172a; }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="../index.html">json-api-builder-http</a>
+        <span class="badge">v12</span>
+        <nav>
+            <a href="../index.html">← Home</a>
+            <a href="../studio/index.html">Studio</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Data &amp; Checks</h1>
+        <p class="intro">
+            Keep your project healthy before publishing. Inspect <code>data/</code>, run validation checks, and
+            manage saved browser state.
+        </p>
+
+        <div class="cards">
+            <a class="card" href="../data/index.html">
+                <strong>Data Inspector →</strong>
+                <span>Check that <code>data/</code> exists and contains only <code>.json</code> files.</span>
+            </a>
+
+            <a class="card" href="../validate.html">
+                <strong>Repo Health Check →</strong>
+                <span>Run all mandatory file and <code>package.json</code> checks at once.</span>
+            </a>
+
+            <a class="card" href="../storage.html">
+                <strong>Local Storage →</strong>
+                <span>Inspect or clear saved browser state (like <code>jabStudioState</code>).</span>
+            </a>
+        </div>
+
+        <h2 class="section">Individual Validation Checks</h2>
+        <div class="cards">
+            <a class="card" href="../api/validate/packageJson.html">
+                <strong>package.json</strong>
+                <span>Exists and parses as valid JSON.</span>
+            </a>
+            <a class="card" href="../api/validate/moduleType.html">
+                <strong>package.json type</strong>
+                <span>Checks <code>"type": "module"</code>.</span>
+            </a>
+            <a class="card" href="../api/validate/mainEntry.html">
+                <strong>package.json main</strong>
+                <span>Checks <code>"main": "app.js"</code> when <code>app.js</code> exists.</span>
+            </a>
+            <a class="card" href="../api/validate/envFile.html">
+                <strong>.env</strong>
+                <span>Checks that <code>.env</code> exists in root.</span>
+            </a>
+            <a class="card" href="../api/validate/dataFolder.html">
+                <strong>data/</strong>
+                <span>Checks that the <code>data/</code> folder exists.</span>
+            </a>
+            <a class="card" href="../api/validate/appFile.html">
+                <strong>app.js</strong>
+                <span>Checks that <code>app.js</code> exists in root.</span>
+            </a>
+        </div>
+    </main>
+</body>
+
+</html>

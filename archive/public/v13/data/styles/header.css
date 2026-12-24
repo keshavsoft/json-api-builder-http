@@ -1,0 +1,118 @@
+#topbarId {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #dce2ea;
+    background: #ffffff;
+}
+
+#brandWrapId {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+#brandId {
+    font-weight: 700;
+    font-size: 15px;
+    color: #1d4ed8;
+    white-space: nowrap;
+}
+
+#versionBadgeId {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    white-space: nowrap;
+}
+
+#rootDirId {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: #64748b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 32vw;
+}
+
+#actionsBarId {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+#folderGroupId,
+#fileGroupId {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#folderPathInputId,
+#filePathInputId,
+#templateSelectId {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    color: #0f172a;
+}
+
+#folderPathInputId { width: 150px; }
+#filePathInputId { width: 190px; }
+#templateSelectId { max-width: 220px; }
+
+#createFolderBtnId,
+#createFileBtnId {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#createFolderBtnId {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+}
+
+#createFolderBtnId:hover { background: #f1f5f9; }
+
+#createFileBtnId {
+    border: 1px solid #2563eb;
+    background: #2563eb;
+    color: #ffffff;
+}
+
+#createFileBtnId:hover { background: #1d4ed8; }
+
+#createDataStoreBtnId {
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid #0f766e;
+    border-radius: 7px;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#createDataStoreBtnId:hover { background: #115e59; }
