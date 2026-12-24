@@ -1,4 +1,5 @@
-const DATA_API = "/api/v10/data";
+import { API_BASE } from "./config.js";
+const DATA_API = `${API_BASE}/data`;
 
 const selectEl = document.getElementById("qaQuestionSelectId");
 const resultCardEl = document.getElementById("qaResultCardId");

@@ -1,98 +1,269 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Starter Q&amp;A | json-api-builder-http</title>
-    <link rel="stylesheet" href="./styles/base.css">
-    <link rel="stylesheet" href="./styles/header.css">
-    <link rel="stylesheet" href="./styles/tree.css">
-    <link rel="stylesheet" href="./styles/splitter.css">
-    <link rel="stylesheet" href="./styles/editor.css">
-    <link rel="stylesheet" href="./styles/footer.css">
-    <link rel="stylesheet" href="./styles/starter.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hooking Start | json-api-builder-http</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            background: #fff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        header .brand {
+            font-weight: 700;
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+        header .badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 600;
+        }
+        header nav a {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 13px;
+            margin-right: 10px;
+        }
+        header .root-label {
+            margin-left: auto;
+            font-size: 12px;
+            color: #64748b;
+            font-family: monospace;
+        }
+        main {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 260px 280px 1fr;
+            gap: 10px;
+            padding: 10px;
+            min-height: 0;
+        }
+        .pane {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .pane-header {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            background: #f8fafc;
+        }
+        .pane-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .pane-body {
+            flex: 1;
+            overflow: auto;
+            padding: 10px;
+        }
+        .pane-help {
+            flex: 1;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #1e40af;
+            background: #eff6ff;
+        }
+        .pane.show-help .pane-help {
+            display: flex;
+        }
+        .pane.show-help .pane-content {
+            display: none;
+        }
+        .tree-item {
+            padding: 5px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            user-select: none;
+        }
+        .tree-item:hover { background: #f1f5f9; }
+        .tree-item.active { background: #dbeafe; color: #1e40af; font-weight: 600; }
+        .tree-folder { font-weight: 600; color: #334155; cursor: default; }
+        .tree-children { margin-left: 16px; }
+        .empty {
+            font-size: 12px;
+            color: #64748b;
+            padding: 8px;
+        }
+        .split-right {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 0;
+        }
+        .split-right .pane {
+            flex: 1;
+        }
+        textarea.code-view {
+            flex: 1;
+            width: 100%;
+            border: none;
+            outline: none;
+            resize: none;
+            padding: 12px;
+            font-family: Consolas, "Fira Code", monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            background: #fff;
+            color: #0f172a;
+        }
+        button {
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #0f172a;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        button.help-btn {
+            padding: 2px 7px;
+            font-weight: 700;
+            color: #2563eb;
+            border-color: #bfdbfe;
+            background: #eff6ff;
+        }
+        button.primary {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+            font-weight: 600;
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        footer {
+            padding: 6px 14px;
+            font-size: 12px;
+            color: #475569;
+            background: #fff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
 </head>
-
 <body>
-    <header id="topbarId">
-        <div id="brandWrapId">
-            <span id="brandId">json-api-builder-http</span>
-            <span id="versionBadgeId">v10</span>
-            <a id="menuLinkId" href="../menu.html" style="font-size:12px;font-weight:600;color:#1d4ed8;text-decoration:none;white-space:nowrap;">Menu</a>
-            <a id="studioLinkId" href="../index.html" style="font-size:12px;font-weight:600;color:#1d4ed8;text-decoration:none;white-space:nowrap;">Studio</a>
-            <a id="dataLinkId" href="../data/index.html" style="font-size:12px;font-weight:600;color:#1d4ed8;text-decoration:none;white-space:nowrap;">Data</a>
-            <span id="rootDirId" title="Target directory (config.rootDir)">Loading...</span>
-        </div>
+    <header>
+        <a class="brand" href="/">json-api-builder-http</a>
+        <span class="badge">v11</span>
+        <nav>
+            <a href="/menu.html">Menu</a>
+            <a href="/">Studio</a>
+            <a href="/data/">Data</a>
+        </nav>
+        <span id="rootDirLabel" class="root-label">Loading...</span>
     </header>
 
-    <main id="workspaceId">
-        <aside id="treePaneId" aria-label="Project Tree">
-            <div id="treeHeaderId">
-                <span>Project Tree</span>
-                <button id="refreshTreeBtnId" type="button" title="Refresh tree from disk">↻</button>
-            </div>
-            <div id="treeContainerId"></div>
-            <footer id="treeFooterId">
-                <span>Target: <code id="targetPathId">/</code></span>
-                <span id="treeStatsId">0 items</span>
-            </footer>
-        </aside>
-
-        <div id="splitterId" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
-
-        <section id="editorPaneId" aria-label="CodeMirror Editor">
-            <div id="editorHeaderId">
-                <span id="activeFilePathId">No file selected</span>
-                <div id="editorActionsId">
-                    <button id="saveFileBtnId" type="button" disabled>Save</button>
+    <main>
+        <!-- Pane 1: Full source tree -->
+        <section class="pane" id="paneSource">
+            <div class="pane-header">
+                <span>Source Tree</span>
+                <div class="pane-actions">
+                    <button class="help-btn" type="button" data-help-pane="paneSource" title="Help">?</button>
+                    <button id="refreshBtn" type="button" title="Refresh">↻</button>
                 </div>
             </div>
-            <div id="editorHostId"></div>
-            <footer id="editorFooterId">
-                <span id="editorMetaFileId">No file open</span>
-                <span id="editorMetaLinesId">0 lines</span>
-            </footer>
+            <div class="pane-help" id="helpSource">
+                This is not a complete tree. It shows root, its folders, and immediate files only.
+            </div>
+            <div id="sourceTree" class="pane-body pane-content">
+                <div class="empty">Loading source tree...</div>
+            </div>
         </section>
 
-        <aside id="starterPaneId" aria-label="Starter Q&A">
-            <div id="starterHeaderId">
-                <span>Starter Q&amp;A</span>
-                <button id="starterRefreshBtnId" type="button" title="Re-check /api/v10/starter">↻</button>
-            </div>
-
-            <div id="starterBodyId">
-                <label class="starter-label" for="starterQuestionSelectId">Select a question</label>
-                <select id="starterQuestionSelectId" class="starter-select">
-                    <option value="package.json">Is package.json present?</option>
-                    <option value=".env">Is .env present?</option>
-                    <option value=".env.local">Is .env.local present?</option>
-                    <option value="README.md">Is README.md present?</option>
-                    <option value="app.js">Is app.js present?</option>
-                    <option value="dataStore">Is dataStore/ folder present?</option>
-                </select>
-
-                <div id="starterResultCardId" class="starter-result">
-                    <span class="starter-result-label">Answer</span>
-                    <strong id="starterAnswerValueId" class="starter-answer-value">Checking...</strong>
-                    <p id="starterAnswerDetailId" class="starter-answer-detail">Loading from /api/v10/starter</p>
-                    <button id="starterCreateBtnId" class="starter-create-btn" type="button" hidden>Create</button>
+        <!-- Pane 2: 2-level filtered hookable tree -->
+        <section class="pane" id="paneHookable">
+            <div class="pane-header">
+                <span>Hookable Tree</span>
+                <div class="pane-actions">
+                    <button class="help-btn" type="button" data-help-pane="paneHookable" title="Help">?</button>
                 </div>
             </div>
+            <div class="pane-help" id="helpHookable">
+                These are only the matching hookable files found in root and immediate folders.
+            </div>
+            <div id="hookableTree" class="pane-body pane-content">
+                <div class="empty">Checking hookable files...</div>
+            </div>
+        </section>
 
-            <footer id="starterFooterId">
-                <span>Endpoint: <code>GET /api/v10/starter</code></span>
-            </footer>
-        </aside>
+        <!-- Pane 3: Split vertically (app.js on top, selected file on bottom) -->
+        <section class="split-right">
+            <div class="pane" id="paneApp">
+                <div class="pane-header">
+                    <span id="appFileLabel">app.js (target)</span>
+                    <div class="pane-actions">
+                        <button class="help-btn" type="button" data-help-pane="paneApp" title="Help">?</button>
+                        <button id="hookBtn" class="primary" type="button" disabled>Hook</button>
+                    </div>
+                </div>
+                <div class="pane-help" id="helpApp">
+                    This is app.js in the project root — the target file that gets hooked.
+                </div>
+                <textarea id="appEditor" class="code-view pane-content" readonly placeholder="Loading app.js..."></textarea>
+            </div>
+
+            <div class="pane" id="paneSelected">
+                <div class="pane-header">
+                    <span id="selectedFileLabel">No hookable file selected</span>
+                    <div class="pane-actions">
+                        <button class="help-btn" type="button" data-help-pane="paneSelected" title="Help">?</button>
+                    </div>
+                </div>
+                <div class="pane-help" id="helpSelected">
+                    This is the selected hookable file (matching routes.js / end-points.js) ready to hook into app.js.
+                </div>
+                <textarea id="selectedEditor" class="code-view pane-content" readonly placeholder="Select a file from Hookable Tree to preview it here."></textarea>
+            </div>
+        </section>
     </main>
 
-    <footer id="statusbarId">
-        <span>Target folder: <code id="selectedFolderId">/</code> · API: <code id="apiBaseId">/api/v1</code></span>
-        <span id="statusId">Ready</span>
+    <footer>
+        <span>API: <code id="apiBaseLabel"></code></span>
+        <span id="statusText">Ready</span>
     </footer>
 
-    <script type="module" src="./js/index.js"></script>
-    <script type="module" src="./js/starter.js"></script>
+    <script type="module" src="./js/hooking.js"></script>
 </body>
-
 </html>

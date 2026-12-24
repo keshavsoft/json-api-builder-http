@@ -29,7 +29,7 @@ server.listen(port, "0.0.0.0", () => {
     const networkUrl = lanIp ? `http://${lanIp}:${port}` : null;
 
     console.log("");
-    console.log("  json-api-builder-http (v10)");
+    console.log("  json-api-builder-http (v11)");
     console.log(`  ➜  Local:   ${localUrl}`);
     if (networkUrl) {
         console.log(`  ➜  Network: ${networkUrl}`);

@@ -1,1 +1,1 @@
-export const API_BASE = "/api/v10";
+export { API_BASE } from "/js/config.js";

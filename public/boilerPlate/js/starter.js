@@ -1,4 +1,4 @@
-const API_BASE = "/api/v10";
+import { API_BASE } from "./config.js";
 const STARTER_API = `${API_BASE}/starter`;
 
 const DESCRIPTIONS = {

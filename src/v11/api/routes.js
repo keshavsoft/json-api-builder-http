@@ -11,6 +11,7 @@ import { handleDataCreate } from "./data/create/index.js";
 import { handleDataStatus } from "./data/index.js";
 import { handleStarter } from "./starter/index.js";
 import { handleValidate } from "./validate/index.js";
+import { handleHooking } from "./hooking/index.js";
 
 /**
  * Thin API orchestrator — each route lives in its own folder under /api/v10.
@@ -29,5 +30,6 @@ export async function handleApi(req, res, url) {
     if (await handleDataStatus(req, res, url)) return true;
     if (await handleStarter(req, res, url)) return true;
     if (await handleValidate(req, res, url)) return true;
+    if (await handleHooking(req, res, url)) return true;
     return false;
 }

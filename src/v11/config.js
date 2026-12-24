@@ -6,7 +6,7 @@ import path from "node:path";
  */
 export const config = {
     rootDir: path.resolve(process.cwd()),
-    apiBase: "/api/v10"
+    apiBase: "/api/v11"
 };
 
 export function setRootDir(nextDir) {
