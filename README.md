@@ -4,9 +4,16 @@ A local **Node.js HTTP CLI & CodeMirror 6 Studio** for building Hono JSON APIs d
 
 ## Links
 
+- **NPM:** https://www.npmjs.com/package/json-api-builder-http
 - **GitHub:** https://github.com/keshavsoft/json-api-builder-http
-- **GitHub Pages:** https://keshavsoft.github.io/json-api-builder-http/
+- **GitHub Pages (Docs):** https://keshavsoft.github.io/json-api-builder-http/
 - **Issues:** https://github.com/keshavsoft/json-api-builder-http/issues
+- **Local Docs & Guides:**
+  - [Developer Guide](./developer.md) (`developer.md`)
+  - [Docs Home](./docs/index.html)
+  - [Perfect Repo Guide](./docs/perfect-repo.html)
+  - [API v10 Reference](./docs/api/v10/index.html)
+  - [Package Manifest](./package.json) (`package.json`)
 - **Companion Repos & Packages:**
   - Umbrella Input (`templates` + `snippets` + starter files): https://github.com/keshavsoft/json-api-builder-input
   - Templates (`Program` ASTs): https://github.com/keshavsoft/json-api-builder-input-templates
