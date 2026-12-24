@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>API v10 Reference | json-api-builder-http</title>
+  <style>
+    body{font:16px/1.7 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:40px 24px;color:#182230;background:#fff}
+    a{color:#1769d2;text-decoration:none} a:hover{text-decoration:underline}
+    code{background:#f4f8fc;padding:2px 6px;border-radius:6px;font-size:.9em}
+    li{margin-bottom:10px;color:#617083}
+  </style>
+</head>
+<body>
+  <p><a href="../../index.html">← Back to Docs Home</a></p>
+  <h1>API v10 Reference</h1>
+  <p>Mirrors <code>src/v10/api/</code> folder-for-folder:</p>
+  <ul>
+    <li><a href="./info/index.html"><strong>GET</strong> <code>/api/v10/info</code></a> — Returns server version, apiBase, rootDir, and template source metadata.</li>
+    <li><a href="./tree/index.html"><strong>GET</strong> <code>/api/v10/tree</code></a> — Returns the fresh nested object tree of config.rootDir.</li>
+    <li><a href="./templates/index.html"><strong>GET</strong> <code>/api/v10/templates</code></a> — Lists all ESTree Program AST templates discovered from json-api-builder-input-templates.</li>
+    <li><a href="./folder/create/index.html"><strong>POST</strong> <code>/api/v10/folderCreate</code></a> — Creates a folder safely inside config.rootDir and returns the fresh tree.</li>
+    <li><a href="./folder/delete/index.html"><strong>POST</strong> <code>/api/v10/folderDelete</code></a> — Deletes an empty folder only (returns 409 Conflict if any files or subfolders remain).</li>
+    <li><a href="./file/read/index.html"><strong>GET</strong> <code>/api/v10/fileRead?path=...</code></a> — Reads a file from config.rootDir for editing in CodeMirror 6.</li>
+    <li><a href="./file/create/index.html"><strong>POST</strong> <code>/api/v10/fileCreate</code></a> — Creates or saves a file using a template key (rendered by estree-printer) or raw content.</li>
+    <li><a href="./file/delete/index.html"><strong>POST</strong> <code>/api/v10/fileDelete</code></a> — Deletes a file safely inside config.rootDir and returns the fresh tree.</li>
+    <li><a href="./data/create/index.html"><strong>POST</strong> <code>/api/v10/dataCreate</code></a> — Creates a .json-only file inside /data (returns 400 for non-.json filenames).</li>
+    <li><a href="./dataStore/create/index.html"><strong>POST</strong> <code>/api/v10/dataStoreCreate</code></a> — Bulk-creates <folder>/dataStore/ from every dataStore/* template.</li>
+    <li><a href="./validate/index.html"><strong>GET</strong> <code>/api/v10/validate</code></a> — Runs all 6 modular checks against config.rootDir (package.json, type: module, main: app.js, .env, data/, app.js).</li>
+  </ul>
+</body>
+</html>
