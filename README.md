@@ -1,5 +1,7 @@
 # json-api-builder-http
 
+[![npm version](https://img.shields.io/npm/v/json-api-builder-http)](https://www.npmjs.com/package/json-api-builder-http)
+
 Build **Hono JSON APIs** right inside your folder — launch a local **CodeMirror 6 Studio** with a single command, generate clean code from AST templates, and stay in full control of every file.
 
 ## Quick Start
