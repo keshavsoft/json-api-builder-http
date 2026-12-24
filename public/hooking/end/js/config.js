@@ -1,1 +1,1 @@
-export { API_BASE } from "/js/config.js";
+export { API_BASE } from "/studio/js/config.js";
