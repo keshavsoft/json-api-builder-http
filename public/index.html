@@ -11,15 +11,19 @@
     <link rel="stylesheet" href="./styles/splitter.css">
     <link rel="stylesheet" href="./styles/editor.css">
     <link rel="stylesheet" href="./styles/footer.css">
+    <style>
+        .help-btn { padding: 2px 7px; font-weight: 700; color: #2563eb; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 6px; cursor: pointer; font-size: 12px; }
+        .pane-help { display: none; flex: 1; align-items: center; justify-content: center; padding: 20px; text-align: center; font-size: 13px; line-height: 1.5; color: #1e40af; background: #eff6ff; }
+        .show-help .pane-help { display: flex; }
+        .show-help .pane-content { display: none !important; }
+    </style>
 </head>
 
 <body>
     <header id="topbarId">
         <div id="brandWrapId">
             <span id="brandId">json-api-builder-http</span>
-            <span id="versionBadgeId">v10</span>
-            <a id="menuLinkId" href="./menu.html"
-                style="font-size:12px;font-weight:600;color:#1d4ed8;text-decoration:none;white-space:nowrap;">Menu</a>
+            <span id="versionBadgeId">v12</span>
             <a id="dataLinkId" href="./data/index.html"
                 style="font-size:12px;font-weight:600;color:#1d4ed8;text-decoration:none;white-space:nowrap;">Data</a>
             <a id="starterLinkId" href="./boilerPlate/index.html"
@@ -43,7 +47,6 @@
                 </datalist>
                 <select id="templateSelectId" aria-label="Template"></select>
                 <button id="createFileBtnId" type="button">+ File</button>
-                <button id="createDataStoreBtnId" type="button">+ DataStore</button>
             </div>
         </div>
     </header>
@@ -52,9 +55,13 @@
         <aside id="treePaneId" aria-label="Project Tree">
             <div id="treeHeaderId">
                 <span>Project Tree</span>
-                <button id="refreshTreeBtnId" type="button" title="Refresh tree from disk">↻</button>
+                <div style="display:flex;gap:6px;align-items:center;">
+                    <button class="help-btn" type="button" data-help-pane="treePaneId" title="Help">?</button>
+                    <button id="refreshTreeBtnId" type="button" title="Refresh tree from disk">↻</button>
+                </div>
             </div>
-            <div id="treeContainerId"></div>
+            <div class="pane-help">Shows the current files and folders in your target project directory.</div>
+            <div id="treeContainerId" class="pane-content"></div>
             <footer id="treeFooterId">
                 <span>Target: <code id="targetPathId">/</code></span>
                 <button id="deleteFolderBtnId" type="button" hidden>Delete Folder</button>
@@ -67,12 +74,15 @@
         <section id="editorPaneId" aria-label="CodeMirror Editor">
             <div id="editorHeaderId">
                 <span id="activeFilePathId">No file selected</span>
-                <div id="editorActionsId">
+                <div id="editorActionsId" style="display:flex;gap:6px;align-items:center;">
+                    <button class="help-btn" type="button" data-help-pane="editorPaneId" title="Help">?</button>
                     <button id="deleteFileBtnId" type="button" disabled>Delete</button>
                     <button id="saveFileBtnId" type="button" disabled>Save</button>
                 </div>
             </div>
-            <div id="editorHostId"></div>
+            <!-- help -->
+            <div class="pane-help">Displays and lets you edit the file selected from the Project Tree.</div>
+            <div id="editorHostId" class="pane-content"></div>
             <footer id="editorFooterId">
                 <span id="editorMetaFileId">No file open</span>
                 <span id="editorMetaLinesId">0 lines</span>
@@ -81,11 +91,19 @@
     </main>
 
     <footer id="statusbarId">
-        <span>Target folder: <code id="selectedFolderId">/</code> · API: <code id="apiBaseId">/api/v1</code></span>
+        <span>Target folder: <code id="selectedFolderId">/</code> · API: <code id="apiBaseId">/api/v12</code></span>
         <span id="statusId">Ready</span>
     </footer>
 
     <script type="module" src="./js/index.js"></script>
+    <script>
+        document.querySelectorAll(".help-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const pane = document.getElementById(btn.dataset.helpPane);
+                if (pane) pane.classList.toggle("show-help");
+            });
+        });
+    </script>
 </body>
 
 </html>
