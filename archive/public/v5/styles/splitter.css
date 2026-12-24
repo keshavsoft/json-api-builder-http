@@ -1,0 +1,23 @@
+#splitterId {
+    cursor: col-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    touch-action: none;
+}
+
+#splitterId::after {
+    content: "";
+    width: 2px;
+    height: 36px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    transition: background 0.15s ease, height 0.15s ease;
+}
+
+#splitterId:hover::after,
+#splitterId.is-dragging::after {
+    background: #2563eb;
+    height: 64px;
+}

@@ -8,6 +8,8 @@ import { handleFileCreate } from "./file/create/index.js";
 import { handleFileDelete } from "./file/delete/index.js";
 import { handleDataStoreCreate } from "./dataStore/create/index.js";
 import { handleDataCreate } from "./data/create/index.js";
+import { handleDataStatus } from "./data/index.js";
+import { handleStarter } from "./starter/index.js";
 import { handleValidate } from "./validate/index.js";
 
 /**
@@ -24,6 +26,8 @@ export async function handleApi(req, res, url) {
     if (await handleFileDelete(req, res, url)) return true;
     if (await handleDataStoreCreate(req, res, url)) return true;
     if (await handleDataCreate(req, res, url)) return true;
+    if (await handleDataStatus(req, res, url)) return true;
+    if (await handleStarter(req, res, url)) return true;
     if (await handleValidate(req, res, url)) return true;
     return false;
 }
