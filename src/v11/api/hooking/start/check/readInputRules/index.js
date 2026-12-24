@@ -1,9 +1,10 @@
-import { mappings, rules } from "json-api-builder-input/v11";
+import input from "json-api-builder-input";
 
 /**
- * Step 1: Pull `app.canHook` rules and their filename mappings from json-api-builder-input/v11.
+ * Step 1: Pull `app.canHook` rules and their filename mappings from json-api-builder-input.
  */
 export function readInputRules() {
+    const { mappings = {}, rules = {} } = input;
     const target = mappings.app || "app.js";
     const canHook = rules.app?.canHook || [];
     const hookMappings = Object.fromEntries(
