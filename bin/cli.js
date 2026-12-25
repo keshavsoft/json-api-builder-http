@@ -16,6 +16,13 @@ function getLanIp() {
 }
 
 const args = process.argv.slice(2);
+if (args.includes("--help") || args.includes("-h")) {
+    console.log("Usage:");
+    console.log("  json-api-builder-http               # start studio on process.cwd()");
+    console.log("  json-api-builder-http --dir <path>  # target a specific project folder");
+    console.log("  Env: PORT=3002  TARGET_DIR=<path>");
+    process.exit(0);
+}
 const dirFlagIdx = args.indexOf("--dir");
 const cliDir = dirFlagIdx >= 0 ? args[dirFlagIdx + 1] : undefined;
 const port = Number(process.env.PORT || 3002);
@@ -29,7 +36,7 @@ server.listen(port, "0.0.0.0", () => {
     const networkUrl = lanIp ? `http://${lanIp}:${port}` : null;
 
     console.log("");
-    console.log("  json-api-builder-http (v12)");
+    console.log("  json-api-builder-http (v14)");
     console.log(`  ➜  Local:   ${localUrl}`);
     if (networkUrl) {
         console.log(`  ➜  Network: ${networkUrl}`);
